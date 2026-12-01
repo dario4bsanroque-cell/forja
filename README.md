@@ -17,6 +17,9 @@ App de gimnasio que uso con mis amigos, cada uno desde su móvil (iPhone y Andro
 
 ## Cómo está hecha
 
+La diseñé yo y la programé con ayuda de **Claude**, la IA de Anthropic: yo decidí qué hace y cómo se ve, la pruebo y la uso cada semana con mis amigos.
+
+
 | | |
 |---|---|
 | Interfaz | HTML, CSS y JavaScript sin frameworks, en un solo `index.html` |
