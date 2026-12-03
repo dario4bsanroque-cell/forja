@@ -658,6 +658,8 @@ nav.tabs{background:rgba(18,13,10,.92);backdrop-filter:blur(12px);-webkit-backdr
 .mixr .bar{height:8px;border-radius:4px;background:#2e2019;overflow:hidden;display:block}.mixr .bar i{display:block;height:100%}
 .mixr b{text-align:right}
 .tag-mix{align-self:flex-start;width:fit-content;display:inline-block;font-size:.7rem;font-weight:700;color:#ffb28c;border:1px solid #5a3520;border-radius:6px;padding:0 5px;margin-left:6px;vertical-align:1px}
+.famfz{background:#1d2a3a22;border:1px solid #2f4a6a;border-radius:12px;padding:10px;line-height:1.45}
+.tag-fam{font-size:.7rem;font-weight:700;color:#9db8ff;border:1px solid #2f4a6a;border-radius:6px;padding:0 5px;margin-left:6px;display:inline-block;width:fit-content;align-self:flex-start}
 .corpi{background:#22160f;border:1px solid #3a2a20;border-radius:12px;padding:10px;line-height:1.45}
 .lbh{display:block;font-size:.72rem;color:var(--muted);margin-top:2px}
 .emo-w{display:inline-flex;vertical-align:-0.16em;width:1.15em;height:1.15em;line-height:1}
@@ -2799,7 +2801,7 @@ function vFuerza(C){
       (n?'<span class="small muted">'+(st.t==='k'?'1RM '+fmtV(x.mk.v,st):st.t==='r'?marcaCorpTxt(x):'Mejor: '+fmtV(x.mk.v,st))+' · '+divDe(n.pct).nom+' '+delta(dv)+'</span><span class="bar"><i style="width:'+n.pct+'%;background:'+TIERS[n.t][1]+'"></i></span>':'<span class="small muted">Sin marca · Oro: '+fmtV(st.v[2],st)+(st.t==='k'?' de 1RM':'')+'</span>')+
       (fr.length?'<span class="frs">'+fr.map(z=>'<span class="fr" style="--c:'+TIERS[z.t][1]+'" title="'+esc(z.n)+': '+TIERS[z.t][0]+'">'+esc((z.n||'?').replace(/\s+/g,'').slice(0,3))+'</span>').join('')+'</span>':'')+'</span>'+(n?tierPill(n.t):'<span class="tier none">—</span>')+'</button>';
     if(ab){
-      h+='<div class="fzdet">'+(st.t==='r'?corpInfo():'')+'<table class="sets"><thead><tr><th>Rango</th><th>'+(st.t==='k'?'1RM':st.t==='r'?'Con tu peso':'Marca')+'</th>'+(st.t==='k'?'<th>≈ a 8 reps</th>':st.t==='r'&&F.bw?'<th>o con +10 kg</th>':'')+'</tr></thead><tbody>'+
+      h+='<div class="fzdet">'+famHTML(id,x)+(st.t==='r'?corpInfo():'')+'<table class="sets"><thead><tr><th>Rango</th><th>'+(st.t==='k'?'1RM':st.t==='r'?'Con tu peso':'Marca')+'</th>'+(st.t==='k'?'<th>≈ a 8 reps</th>':st.t==='r'&&F.bw?'<th>o con +10 kg</th>':'')+'</tr></thead><tbody>'+
         [['Hierro',0]].concat(TIERS.slice(1).map((t,i)=>[t[0],st.v[i]])).map(([nm,v],i)=>'<tr'+(n&&(n.mix?n.mix.fzT:n.t)===i?' class="yo"':'')+'><td>'+tierPill(i)+'</td><td class="num">'+(i===0?'menos de '+fmtV(st.v[0],st):fmtV(v,st))+'</td>'+(st.t==='k'?'<td class="num">'+(i===0?'—':fmtKg(Math.round(v/(1+8/30)*2)/2)+' kg × 8')+'</td>':st.t==='r'&&F.bw?'<td class="num">'+(i===0?'—':Math.max(1,Math.ceil(repsCuerpo(v,10,F.bw)))+' reps')+'</td>':'')+'</tr>').join('')+'</tbody></table>'+
         mixHTML(n)+(n&&n.next?'<div class="sug small">🎯 '+objetivoSubir(id,st,n)+(n.mix?'':' (te faltan '+fmtV(n.sig,st)+(st.t==='k'?' de 1RM':'')+')')+'.</div>':n?'<div class="small">Rango máximo 💎</div>':'<div class="sug small">🎯 '+objetivoSubir(id,st,{t:0,next:'Bronce'})+'.</div>')+
         (x.mk?'<div class="small muted">Tu mejor serie: '+(x.mk.set.peso>0?fmtKg(x.mk.set.peso)+' kg × ':'')+x.mk.set.reps+(st.t==='s'?' s':' reps')+' ('+fmtD(dkey(new Date(x.mk.set.t)))+').</div>':'')+
@@ -3316,13 +3318,48 @@ function marcaParaPct(st,p){ // inversa de nivelDeMarca: qué marca hace falta p
   const s=st.v; if(p<=5) return s[0]*p/5; if(p>=95) return s[4]*(1+.25*(p-95)/4);
   for(let t=1;t<5;t++){ if(p<=PCTS[t]) return s[t-1]+(s[t]-s[t-1])*(p-PCTS[t-1])/(PCTS[t]-PCTS[t-1]) } return s[4];
 }
+
+/* Familias: variantes que hacen el mismo movimiento. Comparten la mejor marca de fuerza
+   (en percentil, para que valga aunque cada una tenga su estándar) y suman la constancia. */
+const FAMILIAS={
+ 'Jalón y dominadas':['jalon','jalon-polea','jalon-estrecho','jalon-supino','dominadas','dominadas-supinas'],
+ 'Remo':['remo-barra','remo-polea','remo-polea-torre','remo-discos','remo-manc','remo-manc-dos','remo-t','remo-invertido'],
+ 'Press de pecho plano':['banca','banca-manc','press-maq','press-discos'],
+ 'Press inclinado':['inclinado-manc','inclinado-maq','inclinado-barra'],
+ 'Aperturas':['aperturas','aperturas-manc','aperturas-incl','contractor','cruce-bajo'],
+ 'Press de hombro':['militar','press-hombro-manc','press-hombro-maq','arnold','u-press-militar-en-smith-mj3s','u-press-militar-en-maquina-de--9yxj'],
+ 'Elevaciones laterales':['laterales','laterales-polea'],
+ 'Deltoide posterior':['pajaros','pajaros-maq','pajaros-polea'],
+ 'Curl de bíceps':['curl-barra','curl-manc','curl-polea','curl-scott-polea','curl-predicador','curl-concentrado','curl-arana','curl-inclinado','curl-polea-alta'],
+ 'Curl martillo':['curl-martillo','curl-cuerda'],
+ 'Tríceps en polea':['triceps-polea','triceps-cuerda','triceps-inverso','u-extension-de-triceps-a-una-m-ftwt'],
+ 'Tríceps sobre la cabeza':['triceps-cabeza','extension-manc','press-frances','u-extenxion-de-tricep-con-manc-egnk','u-extension-de-triceps-con-pol-xt7b'],
+ 'Sentadilla':['sentadilla','sentadilla-smith','hack','sentadilla-frontal','goblet'],
+ 'Prensa':['prensa','u-prensa-horizontal-rk1f'],
+ 'Zancadas':['zancadas','zancada-atras','bulgara','step-up'],
+ 'Peso muerto':['peso-muerto','peso-muerto-sumo'],
+ 'Peso muerto rumano':['pmr','buenos-dias'],
+ 'Curl femoral':['curl-femoral','curl-femoral-sentado'],
+ 'Gemelos':['gemelos-pie','gemelos-manc','gemelos-prensa','gemelos-sentado'],
+ 'Hip thrust':['hip-thrust','puente-gluteo'],
+ 'Encogimientos':['encogimientos','encogimientos-barra'],
+ 'Crunch':['crunch','crunch-polea','crunch-maq'],
+ 'Elevación de piernas':['elev-piernas','elev-rodillas','crunch-inverso'],
+ 'Giros':['giros-rusos','bicicleta']
+};
+const FAM_DE={}; Object.keys(FAMILIAS).forEach(n=>FAMILIAS[n].forEach(id=>FAM_DE[id]=n));
 const _ft13=fuerzaTodo;
 fuerzaTodo=function(C,hasta){
   const F=_ft13(C,hasta); if(F._v13) return F; F._v13=true;
   const comp=completasDe(hasta);
+  const compF={}, mejorF={};
+  Object.keys(comp).forEach(id=>{const fm=FAM_DE[id];if(fm)compF[fm]=(compF[fm]||0)+comp[id]});
+  Object.keys(F.out).forEach(id=>{const x=F.out[id],fm=FAM_DE[id];if(!fm||!x.n)return;if(!mejorF[fm]||x.n.pct>mejorF[fm].pct)mejorF[fm]={pct:x.n.pct,id}});
+  Object.keys(F.out).forEach(id=>{const x=F.out[id],fm=FAM_DE[id];if(!fm)return;x.fam=fm;const b=mejorF[fm];
+    if(x.n&&b&&b.id!==id&&b.pct>x.n.pct){const n=pctDeNivel(b.pct);n.sig=n.next?Math.max(0,marcaParaPct(x.st,BANDAS[n.t+1])-x.mk.v):0;n.de=b.id;x.nPropio=x.n;x.n=n}});
   Object.keys(F.out).forEach(id=>{const x=F.out[id]; x.modo=modoFz(id); if(x.modo!=='mixto'||!x.n) return;
-    const w=pesoFz(id), nC=comp[id]||0, cons=nivelDeMarca(nC,CONS_STD), fz=x.n.pct, p=w*fz+(1-w)*cons.pct, n=pctDeNivel(p);
-    n.mix={fz,cons:cons.pct,nC,fzT:x.n.t,w}; n.mkv=x.mk.v;
+    const w=pesoFz(id), nC=(x.fam?compF[x.fam]:comp[id])||0, cons=nivelDeMarca(nC,CONS_STD), fz=x.n.pct, p=w*fz+(1-w)*cons.pct, n=pctDeNivel(p);
+    n.mix={fz,cons:cons.pct,nC,fzT:x.n.t,w,fam:x.fam}; if(x.n.de) n.de=x.n.de; n.mkv=x.mk.v;
     if(n.next){const obj=BANDAS[n.t+1], pfz=(obj-(1-w)*cons.pct)/w; n.sig=pfz<=99?Math.max(0,marcaParaPct(x.st,pfz)-x.mk.v):0;
       let k=0; while(k<60&&(w*fz+(1-w)*nivelDeMarca(nC+k,CONS_STD).pct)<obj) k++; n.masVeces=k<60?k:null; n.fzImposible=pfz>99; n.pfz=pfz} else n.sig=0;
     x.nFz=x.n; x.n=n});
@@ -3349,9 +3386,16 @@ function mixHTML(n){
   return '<div class="mixfz"><div class="small muted">Aislamiento: cuenta <b>'+Math.round(n.mix.w*100)+' % fuerza</b> y <b>'+Math.round((1-n.mix.w)*100)+' % constancia</b>.</div>'+
    '<div class="mixr"><span>💪 Fuerza</span><span class="bar"><i style="width:'+n.mix.fz+'%;background:'+TIERS[n.mix.fzT][1]+'"></i></span><b class="num">'+n.mix.fz+'</b></div>'+
    '<div class="mixr"><span>🔁 Constancia</span><span class="bar"><i style="width:'+n.mix.cons+'%;background:#ff6a1f"></i></span><b class="num">'+n.mix.cons+'</b></div>'+
-   '<div class="small muted">Lo has completado '+n.mix.nC+' '+(n.mix.nC===1?'vez':'veces')+' en las últimas '+CONS_SEM+' semanas (Diamante: '+CONS_STD.v[4]+').</div></div>';
+   '<div class="small muted">'+(n.mix.fam?'Entre todos los de «'+n.mix.fam+'» los has completado ':'Lo has completado ')+n.mix.nC+' '+(n.mix.nC===1?'vez':'veces')+' en las últimas '+CONS_SEM+' semanas (Diamante: '+CONS_STD.v[4]+').</div></div>';
 }
 
+
+function famHTML(id,x){
+  const fm=FAM_DE[id]; if(!fm) return '';
+  const otros=FAMILIAS[fm].filter(k=>k!==id&&EXM[k]&&!(EXM[k].del)).map(k=>esc(EXM[k].n));
+  return '<div class="famfz small"><b>Familia «'+esc(fm)+'»</b>: cuenta junto con '+otros.join(', ')+'. Usa la mejor marca de todos y suma la constancia de todos.'+
+   (x&&x.n&&x.n.de&&EXM[x.n.de]?'<br>Tu mejor marca ahora es en <b>'+esc(EXM[x.n.de].n)+'</b>.':'')+'</div>';
+}
 
 /* ===================== v15: EJERCICIOS CON TU PESO CORPORAL =====================
    Se apunta el LASTRE: 0 = solo tu cuerpo, + si te cuelgas peso, − si usas goma o máquina asistida.
