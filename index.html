@@ -2744,7 +2744,7 @@ fuerzaTodo=function(C,hasta){ // caché por cálculo: si se edita una serie, com
 function objetivoSubir(id,st,n){
   if(!n||!n.next) return '';
   const e=EXM[id], obj=st.v[n.t];
-  if(st.t==='k'){const r=clamp(e.rmin||8,3,12),inc=e.inc||2.5,w=Math.ceil(obj/(1+r/30)/inc)*inc;return 'Haz <b>'+fmtKg(w)+' kg × '+r+'</b> en todas las series para subir a '+n.next}
+  if(st.t==='k'){const r=clamp(e.rmin||8,3,12),inc=e.inc||2.5,w=Math.ceil(obj/(1+r/30)/inc)*inc;return 'Haz <b>'+fmtKg(w)+' kg × '+r+'</b> para subir a '+n.next}
   if(st.t==='r') return 'Haz <b>'+Math.ceil(obj)+' repeticiones</b> seguidas para subir a '+n.next;
   if(st.t==='s') return 'Aguanta <b>'+Math.ceil(obj)+' s</b> para subir a '+n.next;
   return 'Carga <b>'+fmtKg(Math.ceil(obj*2)/2)+' kg</b> para subir a '+n.next;
@@ -2793,13 +2793,13 @@ function vFuerza(C){
   const fila=id=>{const x=F.out[id],e=EXM[id],st=x.st,n=x.n,ab=ui.fzOpen===id,o7=F7.out[id],dv=n&&o7&&o7.n?n.pct-o7.n.pct:(n&&(!o7||!o7.n)?null:null);
     const fr=amigos.map(r=>{const v=(((r.data||{}).niveles)||{})[id];return v?{n:r.nombre,t:v[0],p:v[1]}:null}).filter(Boolean);
     let h='<div class="fzrow'+(ab?' on':'')+'"><button class="fzb" data-act="fzOpen" data-v="'+id+'" aria-expanded="'+ab+'">'+fotoEj(id,'th')+'<span class="grow"><b>'+esc(e.n)+'</b>'+(x.modo==='mixto'?'<span class="tag-mix" title="50 % fuerza y 50 % constancia">50/50</span>':'')+
-      (n?'<span class="small muted">'+(st.t==='k'?'Fuerza '+fmtV(x.mk.v,st):st.t==='r'&&x.mk.set.peso>0?x.mk.set.reps+' reps con +'+fmtKg(x.mk.set.peso)+' kg':'Mejor: '+fmtV(x.mk.v,st))+' · '+divDe(n.pct).nom+' '+delta(dv)+'</span><span class="bar"><i style="width:'+n.pct+'%;background:'+TIERS[n.t][1]+'"></i></span>':'<span class="small muted">Sin marca · Oro: '+fmtV(st.v[2],st)+(st.t==='k'?' de 1RM':'')+'</span>')+
+      (n?'<span class="small muted">'+(st.t==='k'?'1RM '+fmtV(x.mk.v,st):st.t==='r'&&x.mk.set.peso>0?x.mk.set.reps+' reps con +'+fmtKg(x.mk.set.peso)+' kg':'Mejor: '+fmtV(x.mk.v,st))+' · '+divDe(n.pct).nom+' '+delta(dv)+'</span><span class="bar"><i style="width:'+n.pct+'%;background:'+TIERS[n.t][1]+'"></i></span>':'<span class="small muted">Sin marca · Oro: '+fmtV(st.v[2],st)+(st.t==='k'?' de 1RM':'')+'</span>')+
       (fr.length?'<span class="frs">'+fr.map(z=>'<span class="fr" style="--c:'+TIERS[z.t][1]+'" title="'+esc(z.n)+': '+TIERS[z.t][0]+'">'+esc((z.n||'?').replace(/\s+/g,'').slice(0,3))+'</span>').join('')+'</span>':'')+'</span>'+(n?tierPill(n.t):'<span class="tier none">—</span>')+'</button>';
     if(ab){
       h+='<div class="fzdet"><table class="sets"><thead><tr><th>Rango</th><th>'+(st.t==='k'?'1RM':'Marca')+'</th>'+(st.t==='k'?'<th>≈ a 8 reps</th>':'')+'</tr></thead><tbody>'+
         [['Hierro',0]].concat(TIERS.slice(1).map((t,i)=>[t[0],st.v[i]])).map(([nm,v],i)=>'<tr'+(n&&(n.mix?n.mix.fzT:n.t)===i?' class="yo"':'')+'><td>'+tierPill(i)+'</td><td class="num">'+(i===0?'menos de '+fmtV(st.v[0],st):fmtV(v,st))+'</td>'+(st.t==='k'?'<td class="num">'+(i===0?'—':fmtKg(Math.round(v/(1+8/30)*2)/2)+' kg × 8')+'</td>':'')+'</tr>').join('')+'</tbody></table>'+
         mixHTML(n)+(n&&n.next?'<div class="sug small">🎯 '+objetivoSubir(id,st,n)+(n.mix?'':' (te faltan '+fmtV(n.sig,st)+(st.t==='k'?' de 1RM':'')+')')+'.</div>':n?'<div class="small">Rango máximo 💎</div>':'<div class="sug small">🎯 '+objetivoSubir(id,st,{t:0,next:'Bronce'})+'.</div>')+
-        (x.mk?'<div class="small muted">'+(x.mk.set.trabajo?'Tu mejor entreno: '+x.mk.set.trabajo.join(', ')+' ('+fmtD(dkey(new Date(x.mk.set.t)))+'). Cuenta la mitad tu mejor serie y la mitad la más floja de esas tres: si mantienes el peso, sube.':'Tu mejor serie: '+(x.mk.set.peso>0?fmtKg(x.mk.set.peso)+' kg × ':'')+x.mk.set.reps+(st.t==='s'?' s':' reps')+' ('+fmtD(dkey(new Date(x.mk.set.t)))+').')+'</div>':'')+
+        (x.mk?'<div class="small muted">Tu mejor serie: '+(x.mk.set.peso>0?fmtKg(x.mk.set.peso)+' kg × ':'')+x.mk.set.reps+(st.t==='s'?' s':' reps')+' ('+fmtD(dkey(new Date(x.mk.set.t)))+').</div>':'')+
         (fr.length?'<div class="stack" style="gap:4px"><div class="eyebrow">El grupo en este ejercicio</div>'+fr.concat(n?[{n:(S.perfil.nombre||'Tú')+' (tú)',t:n.t,p:n.pct,me:1}]:[]).sort((a,b)=>b.p-a.p).map((z,i)=>'<div class="rt'+(z.me?' me':'')+'"><span class="nm">'+(i===0?'👑 ':'')+esc(z.n)+'</span><span class="bar"><i style="width:'+z.p+'%;background:'+TIERS[z.t][1]+'"></i></span><b class="small">'+divDe(z.p).nom+'</b></div>').join('')+'</div>':'')+
         (st.t==='r'?'<div class="small muted">Con lastre cuenta como más repeticiones: se suma a tu peso corporal.</div>':'')+(st.est?'<div class="small muted">Estándar estimado a partir de ejercicios parecidos.</div>':'')+'</div>';
     }
@@ -3323,7 +3323,7 @@ objetivoSubir=function(id,st,n){
   if(!n||!n.mix) return _obj13(id,st,n);
   if(!n.next) return '';
   const e=EXM[id], partes=[];
-  if(!n.fzImposible&&st.t==='k'){const r=clamp(e.rmin||8,3,12),inc=e.inc||2.5,w=Math.ceil((n.mkv+n.sig)/(1+r/30)/inc)*inc;partes.push('haz <b>'+fmtKg(w)+' kg × '+r+'</b> en todas las series')}
+  if(!n.fzImposible&&st.t==='k'){const r=clamp(e.rmin||8,3,12),inc=e.inc||2.5,w=Math.ceil((n.mkv+n.sig)/(1+r/30)/inc)*inc;partes.push('haz <b>'+fmtKg(w)+' kg × '+r+'</b>')}
   if(n.masVeces!=null) partes.push('complétalo <b>'+n.masVeces+' '+(n.masVeces===1?'vez':'veces')+' más</b>');
   return partes.length?(partes.join(' o ')+' para subir a '+n.next).replace(/^./,c=>c.toUpperCase()):'Sigue entrenándolo para subir a '+n.next;
 };
@@ -3333,32 +3333,6 @@ function mixHTML(n){
    '<div class="mixr"><span>💪 Fuerza</span><span class="bar"><i style="width:'+n.mix.fz+'%;background:'+TIERS[n.mix.fzT][1]+'"></i></span><b class="num">'+n.mix.fz+'</b></div>'+
    '<div class="mixr"><span>🔁 Constancia</span><span class="bar"><i style="width:'+n.mix.cons+'%;background:#ff6a1f"></i></span><b class="num">'+n.mix.cons+'</b></div>'+
    '<div class="small muted">Lo has completado '+n.mix.nC+' '+(n.mix.nC===1?'vez':'veces')+' en las últimas '+CONS_SEM+' semanas (Diamante: '+CONS_STD.v[4]+').</div></div>';
-}
-
-/* ===================== v14: FUERZA DE TRABAJO =====================
-   Por cada entreno: 50 % la mejor serie (1RM estimado) + 50 % la más floja de las 3 mejores.
-   Mantener el peso en todas las series puntúa más que ir bajándolo. Con una sola serie,
-   la "más floja" cuenta como un 15 % menos. */
-function fuerzaTrabajo(lista){ // lista de 1RM estimados de un ejercicio en un entreno
-  const v=lista.filter(x=>x>0).sort((a,b)=>b-a); if(!v.length) return 0;
-  const top=v[0], floja=v.length>=2?v[Math.min(2,v.length-1)]:top*.85;
-  return (top+floja)/2;
-}
-function marcaDe(id,sets,bw){
-  const tp=tipoFz(id); if(!tp) return null; let best=0, set=null;
-  if(tp==='k'){
-    const G={};
-    for(const s of sets){ if(s.ej!==id||!(s.peso>0)||!(s.reps>0)) continue; const k=(s.eid||'')+'|'+(s.xi!=null?s.xi:'')+'|'+(s.eid?'':dkey(new Date(s.t))); (G[k]=G[k]||[]).push(s) }
-    for(const k in G){ const L=G[k], v=fuerzaTrabajo(L.map(s=>e1rm(s.peso,s.reps)));
-      if(v>best){best=v;set=L.reduce((a,s)=>e1rm(s.peso,s.reps)>e1rm(a.peso,a.reps)?s:a,L[0]);
-        set=Object.assign({},set,{trabajo:L.slice().sort((a,b)=>e1rm(b.peso,b.reps)-e1rm(a.peso,a.reps)).slice(0,3).map(s=>fmtKg(+s.peso)+'×'+s.reps)})} }
-    return best>0?{v:best,set}:null;
-  }
-  for(const s of sets){ if(s.ej!==id) continue; let v=0;
-    if(tp==='r'){ v=s.peso>0&&bw?30*((bw+s.peso)*(1+s.reps/30)/bw-1):s.reps }
-    else if(tp==='s'){ v=s.reps } else if(tp==='c'){ v=s.peso }
-    if(v>best){best=v;set=s} }
-  return best>0?{v:best,set}:null;
 }
 
 /* ===================== v11: ¿CÓMO TE SIENTES HOY? ===================== */
