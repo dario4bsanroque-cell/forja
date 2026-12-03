@@ -653,6 +653,11 @@ nav.tabs{background:rgba(18,13,10,.92);backdrop-filter:blur(12px);-webkit-backdr
 .ani-fila b{text-align:right}
 @media (max-width:400px){.ani-fila{grid-template-columns:6.4rem minmax(0,1fr) 3rem}.ani-fila>.small{display:none}}
 .pill.estab{background:transparent;border:1px dashed #5a4030;color:#a88b7a;font-weight:500}
+.mixfz{display:flex;flex-direction:column;gap:6px;background:#22160f;border:1px solid #3a2a20;border-radius:12px;padding:10px}
+.mixr{display:grid;grid-template-columns:6.6rem minmax(0,1fr) 2rem;gap:8px;align-items:center;font-size:.86rem}
+.mixr .bar{height:8px;border-radius:4px;background:#2e2019;overflow:hidden;display:block}.mixr .bar i{display:block;height:100%}
+.mixr b{text-align:right}
+.tag-mix{align-self:flex-start;width:fit-content;display:inline-block;font-size:.7rem;font-weight:700;color:#ffb28c;border:1px solid #5a3520;border-radius:6px;padding:0 5px;margin-left:6px;vertical-align:1px}
 .emo-w{display:inline-flex;vertical-align:-0.16em;width:1.15em;height:1.15em;line-height:1}
 .emo-w .emo{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 </style>
@@ -2787,13 +2792,13 @@ function vFuerza(C){
   const fmtV=(v,st)=>st.t==='k'||st.t==='c'?fmtKg(Math.round(v*2)/2)+' kg':Math.round(v)+(st.t==='s'?' s':' reps');
   const fila=id=>{const x=F.out[id],e=EXM[id],st=x.st,n=x.n,ab=ui.fzOpen===id,o7=F7.out[id],dv=n&&o7&&o7.n?n.pct-o7.n.pct:(n&&(!o7||!o7.n)?null:null);
     const fr=amigos.map(r=>{const v=(((r.data||{}).niveles)||{})[id];return v?{n:r.nombre,t:v[0],p:v[1]}:null}).filter(Boolean);
-    let h='<div class="fzrow'+(ab?' on':'')+'"><button class="fzb" data-act="fzOpen" data-v="'+id+'" aria-expanded="'+ab+'">'+fotoEj(id,'th')+'<span class="grow"><b>'+esc(e.n)+'</b>'+
+    let h='<div class="fzrow'+(ab?' on':'')+'"><button class="fzb" data-act="fzOpen" data-v="'+id+'" aria-expanded="'+ab+'">'+fotoEj(id,'th')+'<span class="grow"><b>'+esc(e.n)+'</b>'+(x.modo==='mixto'?'<span class="tag-mix" title="50 % fuerza y 50 % constancia">50/50</span>':'')+
       (n?'<span class="small muted">'+(st.t==='k'?'1RM '+fmtV(x.mk.v,st):st.t==='r'&&x.mk.set.peso>0?x.mk.set.reps+' reps con +'+fmtKg(x.mk.set.peso)+' kg':'Mejor: '+fmtV(x.mk.v,st))+' · '+divDe(n.pct).nom+' '+delta(dv)+'</span><span class="bar"><i style="width:'+n.pct+'%;background:'+TIERS[n.t][1]+'"></i></span>':'<span class="small muted">Sin marca · Oro: '+fmtV(st.v[2],st)+(st.t==='k'?' de 1RM':'')+'</span>')+
       (fr.length?'<span class="frs">'+fr.map(z=>'<span class="fr" style="--c:'+TIERS[z.t][1]+'" title="'+esc(z.n)+': '+TIERS[z.t][0]+'">'+esc((z.n||'?').replace(/\s+/g,'').slice(0,3))+'</span>').join('')+'</span>':'')+'</span>'+(n?tierPill(n.t):'<span class="tier none">—</span>')+'</button>';
     if(ab){
       h+='<div class="fzdet"><table class="sets"><thead><tr><th>Rango</th><th>'+(st.t==='k'?'1RM':'Marca')+'</th>'+(st.t==='k'?'<th>≈ a 8 reps</th>':'')+'</tr></thead><tbody>'+
-        [['Hierro',0]].concat(TIERS.slice(1).map((t,i)=>[t[0],st.v[i]])).map(([nm,v],i)=>'<tr'+(n&&n.t===i?' class="yo"':'')+'><td>'+tierPill(i)+'</td><td class="num">'+(i===0?'menos de '+fmtV(st.v[0],st):fmtV(v,st))+'</td>'+(st.t==='k'?'<td class="num">'+(i===0?'—':fmtKg(Math.round(v/(1+8/30)*2)/2)+' kg × 8')+'</td>':'')+'</tr>').join('')+'</tbody></table>'+
-        (n&&n.next?'<div class="sug small">🎯 '+objetivoSubir(id,st,n)+' (te faltan '+fmtV(n.sig,st)+(st.t==='k'?' de 1RM':'')+').</div>':n?'<div class="small">Rango máximo 💎</div>':'<div class="sug small">🎯 '+objetivoSubir(id,st,{t:0,next:'Bronce'})+'.</div>')+
+        [['Hierro',0]].concat(TIERS.slice(1).map((t,i)=>[t[0],st.v[i]])).map(([nm,v],i)=>'<tr'+(n&&(n.mix?n.mix.fzT:n.t)===i?' class="yo"':'')+'><td>'+tierPill(i)+'</td><td class="num">'+(i===0?'menos de '+fmtV(st.v[0],st):fmtV(v,st))+'</td>'+(st.t==='k'?'<td class="num">'+(i===0?'—':fmtKg(Math.round(v/(1+8/30)*2)/2)+' kg × 8')+'</td>':'')+'</tr>').join('')+'</tbody></table>'+
+        mixHTML(n)+(n&&n.next?'<div class="sug small">🎯 '+objetivoSubir(id,st,n)+(n.mix?'':' (te faltan '+fmtV(n.sig,st)+(st.t==='k'?' de 1RM':'')+')')+'.</div>':n?'<div class="small">Rango máximo 💎</div>':'<div class="sug small">🎯 '+objetivoSubir(id,st,{t:0,next:'Bronce'})+'.</div>')+
         (x.mk?'<div class="small muted">Tu mejor serie: '+(x.mk.set.peso>0?fmtKg(x.mk.set.peso)+' kg × ':'')+x.mk.set.reps+(st.t==='s'?' s':' reps')+' ('+fmtD(dkey(new Date(x.mk.set.t)))+').</div>':'')+
         (fr.length?'<div class="stack" style="gap:4px"><div class="eyebrow">El grupo en este ejercicio</div>'+fr.concat(n?[{n:(S.perfil.nombre||'Tú')+' (tú)',t:n.t,p:n.pct,me:1}]:[]).sort((a,b)=>b.p-a.p).map((z,i)=>'<div class="rt'+(z.me?' me':'')+'"><span class="nm">'+(i===0?'👑 ':'')+esc(z.n)+'</span><span class="bar"><i style="width:'+z.p+'%;background:'+TIERS[z.t][1]+'"></i></span><b class="small">'+divDe(z.p).nom+'</b></div>').join('')+'</div>':'')+
         (st.t==='r'?'<div class="small muted">Con lastre cuenta como más repeticiones: se suma a tu peso corporal.</div>':'')+(st.est?'<div class="small muted">Estándar estimado a partir de ejercicios parecidos.</div>':'')+'</div>';
@@ -3276,6 +3281,59 @@ function subPesos(e){
 const _regCustom12=regCustom;
 regCustom=function(){_regCustom12();aplicarRevision()};
 aplicarRevision();
+
+/* ===================== v13: FUERZA EQUILIBRADA =====================
+   Multiarticulares (press, sentadilla, remos, jalones…): 100 % fuerza (1RM estimado frente al estándar).
+   Aislamiento (curls, tríceps, laterales, gemelos, abdominales…): 50 % fuerza + 50 % constancia
+   (veces que completas el ejercicio en las últimas 12 semanas). */
+const CONS_SEM=12, CONS_STD={t:'n',v:[2,6,12,18,24]};
+const MODO_FZ_FIJO={'u-press-militar-en-smith-mj3s':'fuerza','u-press-militar-en-maquina-de--9yxj':'fuerza','u-prensa-horizontal-rk1f':'fuerza',
+  'u-extenxion-de-tricep-con-manc-egnk':'mixto','u-extension-de-triceps-a-una-m-ftwt':'mixto','u-extension-de-triceps-con-pol-xt7b':'mixto'};
+function modoFz(id){const e=EXM[id];if(!e)return 'fuerza';if(MODO_FZ_FIJO[id])return MODO_FZ_FIJO[id];return e.c?'fuerza':'mixto'}
+function completasDe(hasta){
+  const fin=hasta||Date.now(), ini=fin-CONS_SEM*7*864e5, o={};
+  terminados().forEach(e=>{if(e.inicio<ini||e.inicio>=fin)return;(e.ejercicios||[]).forEach(x=>{const ok=(x.series||[]).filter(s=>+s.reps>0);if(ok.length&&ok.length>=(x.series_obj||3))o[x.ej]=(o[x.ej]||0)+1})});
+  return o;
+}
+function pctDeNivel(p){p=clamp(Math.round(p),1,99);const t=tierDePct(p);return {t,pct:p,next:t<5?TIERS[t+1][0]:null}}
+function marcaParaPct(st,p){ // inversa de nivelDeMarca: qué marca hace falta para un percentil
+  const s=st.v; if(p<=5) return s[0]*p/5; if(p>=95) return s[4]*(1+.25*(p-95)/4);
+  for(let t=1;t<5;t++){ if(p<=PCTS[t]) return s[t-1]+(s[t]-s[t-1])*(p-PCTS[t-1])/(PCTS[t]-PCTS[t-1]) } return s[4];
+}
+const _ft13=fuerzaTodo;
+fuerzaTodo=function(C,hasta){
+  const F=_ft13(C,hasta); if(F._v13) return F; F._v13=true;
+  const comp=completasDe(hasta);
+  Object.keys(F.out).forEach(id=>{const x=F.out[id]; x.modo=modoFz(id); if(x.modo!=='mixto'||!x.n) return;
+    const nC=comp[id]||0, cons=nivelDeMarca(nC,CONS_STD), fz=x.n.pct, p=(fz+cons.pct)/2, n=pctDeNivel(p);
+    n.mix={fz,cons:cons.pct,nC,fzT:x.n.t}; n.mkv=x.mk.v;
+    if(n.next){const obj=BANDAS[n.t+1], pfz=2*obj-cons.pct; n.sig=pfz<=99?Math.max(0,marcaParaPct(x.st,pfz)-x.mk.v):0;
+      let k=0; while(k<60&&((fz+nivelDeMarca(nC+k,CONS_STD).pct)/2)<obj) k++; n.masVeces=k<60?k:null; n.fzImposible=pfz>99} else n.sig=0;
+    x.nFz=x.n; x.n=n});
+  const con=Object.values(F.out).filter(x=>x.n);
+  F.media=con.length?con.reduce((a,x)=>a+x.n.pct,0)/con.length:0;
+  const grupos={}; Object.keys(MUSC).forEach(g=>{const L=Object.keys(F.out).filter(id=>F.out[id].n&&EXM[id].p.includes(g)).map(id=>F.out[id].n.pct).sort((a,b)=>b-a).slice(0,3);if(L.length)grupos[g]=L.reduce((a,b)=>a+b,0)/L.length});
+  const subs={}; Object.keys(SUB).forEach(k=>{const L=Object.keys(F.out).filter(id=>F.out[id].n&&(subPesos(EXM[id])[k]||0)>=.8).map(id=>F.out[id].n.pct).sort((a,b)=>b-a).slice(0,3);if(L.length)subs[k]=L.reduce((a,b)=>a+b,0)/L.length});
+  const cnt=[0,0,0,0,0,0]; con.forEach(x=>cnt[x.n.t]++);
+  F.grupos=grupos; F.subs=subs; F.cnt=cnt; F.n=con.length;
+  return F;
+};
+const _obj13=objetivoSubir;
+objetivoSubir=function(id,st,n){
+  if(!n||!n.mix) return _obj13(id,st,n);
+  if(!n.next) return '';
+  const e=EXM[id], partes=[];
+  if(!n.fzImposible&&st.t==='k'){const r=clamp(e.rmin||8,3,12),inc=e.inc||2.5,w=Math.ceil((n.mkv+n.sig)/(1+r/30)/inc)*inc;partes.push('haz <b>'+fmtKg(w)+' kg × '+r+'</b>')}
+  if(n.masVeces!=null) partes.push('complétalo <b>'+n.masVeces+' '+(n.masVeces===1?'vez':'veces')+' más</b>');
+  return partes.length?(partes.join(' o ')+' para subir a '+n.next).replace(/^./,c=>c.toUpperCase()):'Sigue entrenándolo para subir a '+n.next;
+};
+function mixHTML(n){
+  if(!n||!n.mix) return '';
+  return '<div class="mixfz"><div class="small muted">Aislamiento: cuenta <b>50 % fuerza</b> y <b>50 % constancia</b>.</div>'+
+   '<div class="mixr"><span>💪 Fuerza</span><span class="bar"><i style="width:'+n.mix.fz+'%;background:'+TIERS[n.mix.fzT][1]+'"></i></span><b class="num">'+n.mix.fz+'</b></div>'+
+   '<div class="mixr"><span>🔁 Constancia</span><span class="bar"><i style="width:'+n.mix.cons+'%;background:#ff6a1f"></i></span><b class="num">'+n.mix.cons+'</b></div>'+
+   '<div class="small muted">Lo has completado '+n.mix.nC+' '+(n.mix.nC===1?'vez':'veces')+' en las últimas '+CONS_SEM+' semanas (Diamante: '+CONS_STD.v[4]+').</div></div>';
+}
 
 /* ===================== v11: ¿CÓMO TE SIENTES HOY? ===================== */
 const ANIMOS={
