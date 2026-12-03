@@ -658,6 +658,8 @@ nav.tabs{background:rgba(18,13,10,.92);backdrop-filter:blur(12px);-webkit-backdr
 .mixr .bar{height:8px;border-radius:4px;background:#2e2019;overflow:hidden;display:block}.mixr .bar i{display:block;height:100%}
 .mixr b{text-align:right}
 .tag-mix{align-self:flex-start;width:fit-content;display:inline-block;font-size:.7rem;font-weight:700;color:#ffb28c;border:1px solid #5a3520;border-radius:6px;padding:0 5px;margin-left:6px;vertical-align:1px}
+.corpi{background:#22160f;border:1px solid #3a2a20;border-radius:12px;padding:10px;line-height:1.45}
+.lbh{display:block;font-size:.72rem;color:var(--muted);margin-top:2px}
 .emo-w{display:inline-flex;vertical-align:-0.16em;width:1.15em;height:1.15em;line-height:1}
 .emo-w .emo{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 </style>
@@ -1548,9 +1550,9 @@ function vEntreno(C){
     h+='<div class="ex'+(xi===cur?' cur':'')+'" id="ex'+xi+'">'+fotoEj(x.ej,'big')+'<div class="ex-h"><div style="min-width:0;flex:1"><h3>'+esc(e.n)+ssTag(ejs,xi)+'</h3><div class="small muted">'+x.series_obj+' × '+x.rmin+'–'+x.rmax+' reps · descanso '+fmtRest(e.d)+'</div>'+notaEj(x.ej,xi)+nivelLinea(x,xi)+'</div>'+(xi!==cur?'<button class="btn sm ghost" data-act="cerrarEj" data-x="'+xi+'" aria-label="Plegar">Plegar</button>':'<span class="pill b num">'+n+'/'+x.series_obj+'</span>')+'</div><div class="ex-b">';
     if(sug&&!n) h+='<div class="sug">'+sug.txt+(sug.ult?'<div class="muted small" style="margin-top:2px">Última vez: '+sug.ult+'</div>':'')+'</div>';
     if(!n&&e.c&&barra&&sug&&+sug.peso>=40){const w=+sug.peso;h+='<div class="warm small"><b>Calentamiento:</b> '+[[barra,10],[r25(w*.5),6],[r25(w*.7),3],[r25(w*.85),1]].filter(([p],i,arr)=>i===0||p>arr[i-1][0]).map(([p,r])=>'<span class="num">'+fmtKg(p)+'×'+r+'</span>').join(' → ')+'</div>'}
-    if(n) h+='<div class="sl">'+x.series.map((s,si)=>'<button class="srow'+(ed&&ed.si===si?' on':'')+'" data-act="editSet" data-x="'+xi+'" data-s="'+si+'" aria-label="Editar serie '+(si+1)+'"><span class="sn num">'+(si+1)+'</span><b class="num">'+fmtKg(+s.peso||0)+' kg × '+s.reps+'</b>'+(s.rir!=null?'<span class="muted small num">RIR '+s.rir+'</span>':'')+(C.prs.has(a.id+'|'+xi+'|'+si)?'<span class="pill y">PR</span>':'')+'<span class="muted small">Editar</span></button>').join('')+'</div>';
+    if(n) h+='<div class="sl">'+x.series.map((s,si)=>'<button class="srow'+(ed&&ed.si===si?' on':'')+'" data-act="editSet" data-x="'+xi+'" data-s="'+si+'" aria-label="Editar serie '+(si+1)+'"><span class="sn num">'+(si+1)+'</span><b class="num">'+pesoTxt(x.ej,s.peso)+' × '+s.reps+'</b>'+(s.rir!=null?'<span class="muted small num">RIR '+s.rir+'</span>':'')+(C.prs.has(a.id+'|'+xi+'|'+si)?'<span class="pill y">PR</span>':'')+'<span class="muted small">Editar</span></button>').join('')+'</div>';
     h+='<form class="setf" data-form="set" data-x="'+xi+'">'+
-      '<div class="stp"><span class="lb">Peso (kg)</span><button type="button" class="sb" data-act="step" data-x="'+xi+'" data-d="peso" data-v="-'+(e.inc||1)+'" aria-label="Menos peso">−</button><input id="p'+xi+'" data-d="peso" data-x="'+xi+'" type="number" step="0.25" min="0" inputmode="decimal" value="'+esc(pv)+'" aria-label="Peso en kilos"><button type="button" class="sb" data-act="step" data-x="'+xi+'" data-d="peso" data-v="'+(e.inc||1)+'" aria-label="Más peso">+</button></div>'+
+      '<div class="stp"><span class="lb">'+(esCorp(x.ej)?'Lastre (kg)<small class="lbh">0 = tu peso · − goma</small>':'Peso (kg)')+'</span><button type="button" class="sb" data-act="step" data-x="'+xi+'" data-d="peso" data-v="-'+(e.inc||1)+'" aria-label="Menos peso">−</button><input id="p'+xi+'" data-d="peso" data-x="'+xi+'" type="number" step="0.25" min="'+(esCorp(x.ej)?-60:0)+'" inputmode="decimal" value="'+esc(pv)+'" aria-label="Peso en kilos"><button type="button" class="sb" data-act="step" data-x="'+xi+'" data-d="peso" data-v="'+(e.inc||1)+'" aria-label="Más peso">+</button></div>'+
       '<div class="stp"><span class="lb">Repeticiones</span><button type="button" class="sb" data-act="step" data-x="'+xi+'" data-d="reps" data-v="-1" aria-label="Una repetición menos">−</button><input id="r'+xi+'" data-d="reps" data-x="'+xi+'" type="number" step="1" min="1" inputmode="numeric" value="'+esc(rv)+'" aria-label="Repeticiones"><button type="button" class="sb" data-act="step" data-x="'+xi+'" data-d="reps" data-v="1" aria-label="Una repetición más">+</button></div>'+
       (ds?'<div class="discos small" data-discos="'+xi+'"><span class="muted">Por lado:</span> '+(ds.length?ds.map(d=>'<i class="dk d'+String(d).replace('.','_')+'">'+fmtKg(d)+'</i>').join(''):'solo la barra')+'</div>':(barra?'<div class="discos small" data-discos="'+xi+'"></div>':''))+
       rapidoRow(xi,x,ed)+rirRow(xi,rirActual(xi,x,ed,dr))+(ed?'<div class="row" style="flex-wrap:nowrap"><button class="btn big primary" type="submit">Guardar serie '+(ed.si+1)+'</button></div><div class="row"><button type="button" class="btn sm" data-act="cancelEdit">Cancelar</button><button type="button" class="btn sm danger" data-act="delSet" data-x="'+xi+'" data-s="'+ed.si+'">Borrar serie</button></div>':
@@ -1857,7 +1859,7 @@ function act(el){
   if(a==='editSet'&&A){const xi=+el.dataset.x,si=+el.dataset.s,s0=A.ejercicios[xi].series[si];if(ui.edit&&ui.edit.xi===xi&&ui.edit.si===si){ui.edit=null;delete ui.draft[xi]}else{ui.edit={xi,si};ui.draft[xi]={peso:s0.peso,reps:s0.reps}}return render()}
   if(a==='cancelEdit'){if(ui.edit)delete ui.draft[ui.edit.xi];ui.edit=null;return render()}
   if(a==='saltarEj'&&A){const x=JSON.parse(JSON.stringify(A)),xi=+el.dataset.x;const [m]=x.ejercicios.splice(xi,1);x.ejercicios.push(m);ui.draft={};ui.abierto={};saveEntreno(x);render();return toast('Lo dejo para el final')}
-  if(a==='step'){const xi=el.dataset.x,d=el.dataset.d,inp=document.getElementById((d==='peso'?'p':'r')+xi);if(!inp)return;let v=parseFloat(String(inp.value).replace(',','.'))||0;v=Math.max(d==='peso'?0:1,Math.round((v+parseFloat(el.dataset.v))*100)/100);inp.value=v;ui.draft[xi]=ui.draft[xi]||{};ui.draft[xi][d]=v;if(d==='peso')pintaDiscos(xi);try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}return}
+  if(a==='step'){const xi=el.dataset.x,d=el.dataset.d,inp=document.getElementById((d==='peso'?'p':'r')+xi);if(!inp)return;let v=parseFloat(String(inp.value).replace(',','.'))||0;v=Math.max(d==='peso'?((A0=>A0&&A0.ejercicios[xi]&&esCorp(A0.ejercicios[xi].ej))(activo())?-60:0):1,Math.round((v+parseFloat(el.dataset.v))*100)/100);inp.value=v;ui.draft[xi]=ui.draft[xi]||{};ui.draft[xi][d]=v;if(d==='peso')pintaDiscos(xi);try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}return}
   if(a==='fxCerrar'){const f=document.getElementById('fx');if(f){f.hidden=true;f.innerHTML=''}return}
   if(a==='sonido'){SONIDO=!SONIDO;try{localStorage.setItem('forja.sonido',SONIDO?'1':'0')}catch(e){}if(SONIDO)sonido('set');return render()}
   if(a==='rkRival'){ui.rkRival=el.dataset.v;return render()}
@@ -1889,7 +1891,8 @@ document.addEventListener('submit',ev=>{
   ev.preventDefault();const f=ev.target,k=f.dataset.form;
   if(k==='login'){entrar('entrar');return}
   if(k==='set'){const A=activo();if(!A)return;const xi=+f.dataset.x;const p=parseFloat(String(f.querySelector('input[data-d=peso]').value).replace(',','.')),r=parseInt(f.querySelector('input[data-d=reps]').value,10);
-    if(!(p>=0)||!(r>0)){toast('Pon el peso (0 si es con tu cuerpo) y las repeticiones.');return}
+    const _corp=esCorp((A.ejercicios[xi]||{}).ej);if(!(p>=(_corp?-60:0))||!(r>0)){toast(_corp?'Pon el lastre (0 si es solo tu peso, negativo si usas goma) y las repeticiones.':'Pon el peso y las repeticiones.');return}
+    if(_corp&&pesoCorp()>0&&Math.abs(p-pesoCorp())<=6){toast('En ejercicios con tu peso solo se apunta el lastre: he puesto 0 kg (tu peso).');f.querySelector('input[data-d=peso]').value='0';return}
     if(ui.edit&&ui.edit.xi===xi){const x=JSON.parse(JSON.stringify(A));const s0=x.ejercicios[xi].series[ui.edit.si];s0.peso=p;s0.reps=r;if(ui.edit.rir!==undefined){if(ui.edit.rir===null)delete s0.rir;else s0.rir=ui.edit.rir}ui.edit=null;delete ui.draft[xi];saveEntreno(x);toast('Serie corregida');render();return}
     const x=JSON.parse(JSON.stringify(A));const ej=x.ejercicios[xi];ej.series.push(Object.assign({peso:p,reps:r,t:Date.now()},rirVal(xi)!=null?{rir:rirVal(xi)}:{}));
     ui.draft[xi]={peso:p,reps:r};saveEntreno(x);
@@ -2745,7 +2748,7 @@ function objetivoSubir(id,st,n){
   if(!n||!n.next) return '';
   const e=EXM[id], obj=st.v[n.t];
   if(st.t==='k'){const r=clamp(e.rmin||8,3,12),inc=e.inc||2.5,w=Math.ceil(obj/(1+r/30)/inc)*inc;return 'Haz <b>'+fmtKg(w)+' kg × '+r+'</b> para subir a '+n.next}
-  if(st.t==='r') return 'Haz <b>'+Math.ceil(obj)+' repeticiones</b> seguidas para subir a '+n.next;
+  if(st.t==='r'){const bw=pesoCorp();return 'Haz <b>'+Math.ceil(obj)+' repeticiones seguidas con tu peso</b>'+(bw?' (o <b>'+Math.max(1,Math.ceil(repsCuerpo(obj,10,bw)))+' con +10 kg</b>)':'')+' para subir a '+n.next}
   if(st.t==='s') return 'Aguanta <b>'+Math.ceil(obj)+' s</b> para subir a '+n.next;
   return 'Carga <b>'+fmtKg(Math.ceil(obj*2)/2)+' kg</b> para subir a '+n.next;
 }
@@ -2793,11 +2796,11 @@ function vFuerza(C){
   const fila=id=>{const x=F.out[id],e=EXM[id],st=x.st,n=x.n,ab=ui.fzOpen===id,o7=F7.out[id],dv=n&&o7&&o7.n?n.pct-o7.n.pct:(n&&(!o7||!o7.n)?null:null);
     const fr=amigos.map(r=>{const v=(((r.data||{}).niveles)||{})[id];return v?{n:r.nombre,t:v[0],p:v[1]}:null}).filter(Boolean);
     let h='<div class="fzrow'+(ab?' on':'')+'"><button class="fzb" data-act="fzOpen" data-v="'+id+'" aria-expanded="'+ab+'">'+fotoEj(id,'th')+'<span class="grow"><b>'+esc(e.n)+'</b>'+(x.modo==='mixto'?(()=>{const w=Math.round(pesoFz(id)*100);return '<span class="tag-mix" title="'+w+' % fuerza y '+(100-w)+' % constancia">'+w+'/'+(100-w)+'</span>'})():'')+
-      (n?'<span class="small muted">'+(st.t==='k'?'1RM '+fmtV(x.mk.v,st):st.t==='r'&&x.mk.set.peso>0?x.mk.set.reps+' reps con +'+fmtKg(x.mk.set.peso)+' kg':'Mejor: '+fmtV(x.mk.v,st))+' · '+divDe(n.pct).nom+' '+delta(dv)+'</span><span class="bar"><i style="width:'+n.pct+'%;background:'+TIERS[n.t][1]+'"></i></span>':'<span class="small muted">Sin marca · Oro: '+fmtV(st.v[2],st)+(st.t==='k'?' de 1RM':'')+'</span>')+
+      (n?'<span class="small muted">'+(st.t==='k'?'1RM '+fmtV(x.mk.v,st):st.t==='r'?marcaCorpTxt(x):'Mejor: '+fmtV(x.mk.v,st))+' · '+divDe(n.pct).nom+' '+delta(dv)+'</span><span class="bar"><i style="width:'+n.pct+'%;background:'+TIERS[n.t][1]+'"></i></span>':'<span class="small muted">Sin marca · Oro: '+fmtV(st.v[2],st)+(st.t==='k'?' de 1RM':'')+'</span>')+
       (fr.length?'<span class="frs">'+fr.map(z=>'<span class="fr" style="--c:'+TIERS[z.t][1]+'" title="'+esc(z.n)+': '+TIERS[z.t][0]+'">'+esc((z.n||'?').replace(/\s+/g,'').slice(0,3))+'</span>').join('')+'</span>':'')+'</span>'+(n?tierPill(n.t):'<span class="tier none">—</span>')+'</button>';
     if(ab){
-      h+='<div class="fzdet"><table class="sets"><thead><tr><th>Rango</th><th>'+(st.t==='k'?'1RM':'Marca')+'</th>'+(st.t==='k'?'<th>≈ a 8 reps</th>':'')+'</tr></thead><tbody>'+
-        [['Hierro',0]].concat(TIERS.slice(1).map((t,i)=>[t[0],st.v[i]])).map(([nm,v],i)=>'<tr'+(n&&(n.mix?n.mix.fzT:n.t)===i?' class="yo"':'')+'><td>'+tierPill(i)+'</td><td class="num">'+(i===0?'menos de '+fmtV(st.v[0],st):fmtV(v,st))+'</td>'+(st.t==='k'?'<td class="num">'+(i===0?'—':fmtKg(Math.round(v/(1+8/30)*2)/2)+' kg × 8')+'</td>':'')+'</tr>').join('')+'</tbody></table>'+
+      h+='<div class="fzdet">'+(st.t==='r'?corpInfo():'')+'<table class="sets"><thead><tr><th>Rango</th><th>'+(st.t==='k'?'1RM':st.t==='r'?'Con tu peso':'Marca')+'</th>'+(st.t==='k'?'<th>≈ a 8 reps</th>':st.t==='r'&&F.bw?'<th>o con +10 kg</th>':'')+'</tr></thead><tbody>'+
+        [['Hierro',0]].concat(TIERS.slice(1).map((t,i)=>[t[0],st.v[i]])).map(([nm,v],i)=>'<tr'+(n&&(n.mix?n.mix.fzT:n.t)===i?' class="yo"':'')+'><td>'+tierPill(i)+'</td><td class="num">'+(i===0?'menos de '+fmtV(st.v[0],st):fmtV(v,st))+'</td>'+(st.t==='k'?'<td class="num">'+(i===0?'—':fmtKg(Math.round(v/(1+8/30)*2)/2)+' kg × 8')+'</td>':st.t==='r'&&F.bw?'<td class="num">'+(i===0?'—':Math.max(1,Math.ceil(repsCuerpo(v,10,F.bw)))+' reps')+'</td>':'')+'</tr>').join('')+'</tbody></table>'+
         mixHTML(n)+(n&&n.next?'<div class="sug small">🎯 '+objetivoSubir(id,st,n)+(n.mix?'':' (te faltan '+fmtV(n.sig,st)+(st.t==='k'?' de 1RM':'')+')')+'.</div>':n?'<div class="small">Rango máximo 💎</div>':'<div class="sug small">🎯 '+objetivoSubir(id,st,{t:0,next:'Bronce'})+'.</div>')+
         (x.mk?'<div class="small muted">Tu mejor serie: '+(x.mk.set.peso>0?fmtKg(x.mk.set.peso)+' kg × ':'')+x.mk.set.reps+(st.t==='s'?' s':' reps')+' ('+fmtD(dkey(new Date(x.mk.set.t)))+').</div>':'')+
         (fr.length?'<div class="stack" style="gap:4px"><div class="eyebrow">El grupo en este ejercicio</div>'+fr.concat(n?[{n:(S.perfil.nombre||'Tú')+' (tú)',t:n.t,p:n.pct,me:1}]:[]).sort((a,b)=>b.p-a.p).map((z,i)=>'<div class="rt'+(z.me?' me':'')+'"><span class="nm">'+(i===0?'👑 ':'')+esc(z.n)+'</span><span class="bar"><i style="width:'+z.p+'%;background:'+TIERS[z.t][1]+'"></i></span><b class="small">'+divDe(z.p).nom+'</b></div>').join('')+'</div>':'')+
@@ -2991,7 +2994,7 @@ saveEntreno=function(e){
 const VOZ_OK=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
 function rapidoRow(xi,x,ed){
   if(ed) return ''; const ult=(x.series||[]).slice(-1)[0];
-  return '<div class="rapido"><button type="button" class="btn igual" data-act="igual" data-x="'+xi+'">⟳ '+(ult?'Igual que la anterior <span class="num">('+fmtKg(+ult.peso||0)+' × '+ult.reps+')</span>':'Hecha como sugiere')+'</button>'+(VOZ_OK?'<button type="button" class="btn voz'+(ui.vozX===xi?' on':'')+'" data-act="voz" data-x="'+xi+'" aria-label="Dictar peso y repeticiones">🎙</button>':'')+'</div>';
+  return '<div class="rapido"><button type="button" class="btn igual" data-act="igual" data-x="'+xi+'">⟳ '+(ult?'Igual que la anterior <span class="num">('+(typeof esCorp==='function'&&esCorp(x.ej)?pesoTxt(x.ej,ult.peso):fmtKg(+ult.peso||0))+' × '+ult.reps+')</span>':'Hecha como sugiere')+'</button>'+(VOZ_OK?'<button type="button" class="btn voz'+(ui.vozX===xi?' on':'')+'" data-act="voz" data-x="'+xi+'" aria-label="Dictar peso y repeticiones">🎙</button>':'')+'</div>';
 }
 function parseVoz(t){
   t=' '+String(t||'').toLowerCase().replace(/,/g,'.')+' ';
@@ -3321,7 +3324,7 @@ fuerzaTodo=function(C,hasta){
     const w=pesoFz(id), nC=comp[id]||0, cons=nivelDeMarca(nC,CONS_STD), fz=x.n.pct, p=w*fz+(1-w)*cons.pct, n=pctDeNivel(p);
     n.mix={fz,cons:cons.pct,nC,fzT:x.n.t,w}; n.mkv=x.mk.v;
     if(n.next){const obj=BANDAS[n.t+1], pfz=(obj-(1-w)*cons.pct)/w; n.sig=pfz<=99?Math.max(0,marcaParaPct(x.st,pfz)-x.mk.v):0;
-      let k=0; while(k<60&&(w*fz+(1-w)*nivelDeMarca(nC+k,CONS_STD).pct)<obj) k++; n.masVeces=k<60?k:null; n.fzImposible=pfz>99} else n.sig=0;
+      let k=0; while(k<60&&(w*fz+(1-w)*nivelDeMarca(nC+k,CONS_STD).pct)<obj) k++; n.masVeces=k<60?k:null; n.fzImposible=pfz>99; n.pfz=pfz} else n.sig=0;
     x.nFz=x.n; x.n=n});
   const con=Object.values(F.out).filter(x=>x.n);
   F.media=con.length?con.reduce((a,x)=>a+x.n.pct,0)/con.length:0;
@@ -3337,6 +3340,7 @@ objetivoSubir=function(id,st,n){
   if(!n.next) return '';
   const e=EXM[id], partes=[];
   if(!n.fzImposible&&st.t==='k'){const r=clamp(e.rmin||8,3,12),inc=e.inc||2.5,w=Math.ceil((n.mkv+n.sig)/(1+r/30)/inc)*inc;partes.push('haz <b>'+fmtKg(w)+' kg × '+r+'</b>')}
+  if(!n.fzImposible&&st.t==='r'&&n.pfz) partes.push('haz <b>'+Math.ceil(marcaParaPct(st,n.pfz))+' repeticiones seguidas con tu peso</b>');
   if(n.masVeces!=null) partes.push('complétalo <b>'+n.masVeces+' '+(n.masVeces===1?'vez':'veces')+' más</b>');
   return partes.length?(partes.join(' o ')+' para subir a '+n.next).replace(/^./,c=>c.toUpperCase()):'Sigue entrenándolo para subir a '+n.next;
 };
@@ -3348,6 +3352,28 @@ function mixHTML(n){
    '<div class="small muted">Lo has completado '+n.mix.nC+' '+(n.mix.nC===1?'vez':'veces')+' en las últimas '+CONS_SEM+' semanas (Diamante: '+CONS_STD.v[4]+').</div></div>';
 }
 
+
+/* ===================== v15: EJERCICIOS CON TU PESO CORPORAL =====================
+   Se apunta el LASTRE: 0 = solo tu cuerpo, + si te cuelgas peso, − si usas goma o máquina asistida.
+   La fuerza cuenta como "repeticiones seguidas con tu peso": el lastre suma y la goma resta. */
+function esCorp(id){return tipoFz(id)==='r'}
+function pesoTxt(id,p){p=+p||0;if(!esCorp(id))return fmtKg(p)+' kg';return p>0?'Cuerpo +'+fmtKg(p)+' kg':p<0?'Cuerpo −'+fmtKg(-p)+' kg':'Tu peso'}
+function repsCuerpo(v,lastre,bw){ // repeticiones con un lastre que equivalen a v repeticiones con tu peso
+  if(!bw) return v; return Math.max(0,30*((v/30+1)*bw/(bw+lastre)-1));
+}
+function corpInfo(){return '<div class="corpi small"><b>Con tu peso corporal</b> cuenta cuántas repeticiones <b>seguidas</b> haces con tu peso. Si te cuelgas lastre, cada kilo vale por repeticiones de más; si usas goma o máquina asistida, cuenta menos. Apunta solo el lastre: 0 = tu peso, +10 = con 10 kg colgados, −20 = con goma que te quita unos 20 kg.</div>'}
+const _marca15=marcaDe;
+marcaDe=function(id,sets,bw){
+  if(tipoFz(id)!=='r') return _marca15(id,sets,bw);
+  let best=0,set=null;
+  for(const s of sets){ if(s.ej!==id||!(+s.reps>0)) continue; const p=+s.peso||0;
+    const v=p!==0&&bw?30*((bw+p)*(1+s.reps/30)/bw-1):+s.reps; if(v>best){best=v;set=s} }
+  return best>0?{v:best,set}:null;
+};
+function marcaCorpTxt(x){
+  const s=x.mk.set,p=+s.peso||0,v=Math.round(x.mk.v);
+  return p===0?v+' reps seguidas con tu peso':s.reps+' reps '+(p>0?'con +'+fmtKg(p)+' kg':'con goma (−'+fmtKg(-p)+' kg)')+' = '+v+' con tu peso';
+}
 
 /* ===================== v11: ¿CÓMO TE SIENTES HOY? ===================== */
 const ANIMOS={
