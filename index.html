@@ -3419,6 +3419,24 @@ function marcaCorpTxt(x){
   return p===0?v+' reps seguidas con tu peso':s.reps+' reps '+(p>0?'con +'+fmtKg(p)+' kg':'con goma (−'+fmtKg(-p)+' kg)')+' = '+v+' con tu peso';
 }
 
+/* ===================== v16: CORRECCIONES DEL GRUPO =====================
+   GYM.arreglos = [{id, uid, ej, de:{peso,reps?}, a:{peso}, motivo}]. Cada uno solo puede editar sus
+   propios entrenos, así que la corrección se aplica sola en el móvil de esa persona al abrir la app. */
+function aplicarArreglos(){
+  try{
+    if(!session||!GYM||!Array.isArray(GYM.arreglos)||ui._sync16!=='nube'||!Object.keys(S.entrenos||{}).length) return; const me=session.user.id;
+    const hechos=S.perfil.arreglos||[], nuevos=[], msg=[];
+    GYM.arreglos.forEach(a=>{ if(!a||a.uid!==me||hechos.includes(a.id)) return; let n=0;
+      Object.values(S.entrenos||{}).forEach(e=>{ if(!e||!e.fin) return; let cambio=false; const c=JSON.parse(JSON.stringify(e));
+        (c.ejercicios||[]).forEach(x=>{ if(x.ej!==a.ej) return; (x.series||[]).forEach(s=>{ if(+s.peso===+a.de.peso&&(a.de.reps==null||+s.reps===+a.de.reps)){ s.peso=+a.a.peso; cambio=true; n++ } }) });
+        if(cambio) saveEntreno(c) });
+      if(n){ nuevos.push(a.id); msg.push((EXM[a.ej]?EXM[a.ej].n:a.ej)+': '+n+' serie'+(n>1?'s':'')+' corregida'+(n>1?'s':'')) } });
+    if(nuevos.length){ S.perfil.arreglos=hechos.concat(nuevos); savePerfil(); if(msg.length){toast('🛠 '+msg.join(' · '));render()} }
+  }catch(e){}
+}
+if(typeof setSync==='function'){const _setSync16=setSync;setSync=function(s){_setSync16(s);ui._sync16=s;if(s==='nube'&&session)setTimeout(aplicarArreglos,1500)}}
+const _cg16=cargarGym; cargarGym=async function(){const r=await _cg16.apply(this,arguments);setTimeout(aplicarArreglos,800);return r};
+
 /* ===================== v11: ¿CÓMO TE SIENTES HOY? ===================== */
 const ANIMOS={
  tope:{n:'A tope',ic:'🚀',d:'Descansado y con ganas',frase:'vienes a tope'},
