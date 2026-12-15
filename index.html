@@ -4333,6 +4333,11 @@ act=function(el){const a=el.dataset.act;
   return _act19b(el)};
 document.addEventListener('change',ev=>{const t=ev.target;if(t&&t.matches&&t.matches('[data-planhasta]')){ui.planHasta=t.value;render()}});
 
+/* ===================== v20: estándares revisados (Strength Level, dic 2026) ===================== */
+SL.r_hlr=[1,7,17,31,45];           // Hanging Leg Raise: <1 / 7 / 17 / 31 / 45 reps
+SL.mcrunch=[30,51,79,112,150];      // Machine Seated Crunch, hombre de 85 kg
+FZ['crunch-maq']=['k','mcrunch'];   // antes usaba el de crunch en polea
+
 /* ===================== ARRANQUE ===================== */
 (function(){const v=vistaDeHash();if(v)ui.view=v;else if(activo())ui.view='entreno';render();init();
   if('serviceWorker' in navigator&&(location.protocol==='https:'||EN_PC)){navigator.serviceWorker.register('sw.js').catch(()=>{})}})();
