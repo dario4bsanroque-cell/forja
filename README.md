@@ -25,7 +25,7 @@ La diseñé yo y la programé con ayuda de **Claude**, la IA de Anthropic: yo de
 | Interfaz | HTML, CSS y JavaScript sin frameworks, en un solo `index.html` |
 | App instalable | PWA con `manifest.json` y *service worker* para abrirla sin conexión |
 | Datos | Supabase: autenticación con email y PostgreSQL |
-| Seguridad | Reglas RLS: cada usuario solo puede leer y escribir sus filas ([`supabase.sql`](supabase.sql), [`supabase2.sql`](supabase2.sql)) |
+| Seguridad | Reglas RLS: cada usuario solo lee y escribe sus filas; el ranking, el muro y el gimnasio solo los ven los miembros del grupo; registro cerrado ([`supabase.sql`](supabase.sql), [`supabase2.sql`](supabase2.sql), [`supabase3.sql`](supabase3.sql)) |
 | Sin conexión | Los cambios se guardan en el móvil y se suben a la nube cuando vuelve la cobertura |
 | Fotos de ejercicios | [free-exercise-db](https://github.com/yuhonas/free-exercise-db), dominio público |
 
