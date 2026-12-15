@@ -18,7 +18,7 @@ function crearPlan(obj,hasta){
   return {obj,inicio:dkey(ini),hasta,bloques};
 }
 function bloqueHoy(){
-  const P2=S.perfil.planBloques; if(!P2) return null; const h=hoyK();
+  const P2=S.perfil.planBloques; if(!P2||!Array.isArray(P2.bloques)||!OBJ_PLAN[P2.obj]) return null; const h=hoyK();
   const i=P2.bloques.findIndex(b=>h>=b.ini&&h<b.fin); if(i<0) return h>=P2.hasta?{terminado:true}:null;
   const b=P2.bloques[i], sem=Math.floor((Date.now()-parseD(b.ini).getTime())/(7*864e5))+1, tot=Math.round((parseD(b.fin)-parseD(b.ini))/(7*864e5));
   return Object.assign({i,sem,tot,sig:P2.bloques[i+1]||null},b);
@@ -61,7 +61,7 @@ function bloqueHoyCard(){
   return '<button class="card bq-hoy" data-act="go" data-v="progreso" style="text-align:left;width:100%;--bq:'+B.c+'"><span class="eyebrow">Plan · '+esc(OBJ_PLAN[S.perfil.planBloques.obj].n)+'</span><span class="bq-l"><b>'+B.n+'</b><span class="num">semana '+b.sem+' de '+b.tot+'</span></span><span class="small muted">'+B.d+(b.sig?' Después: '+BLOQ[b.sig.t].n.toLowerCase()+'.':'')+'</span></button>';
 }
 function planCard(){
-  const P2=S.perfil.planBloques, b=bloqueHoy();
+  const P2=bloqueHoy()!==null||(S.perfil.planBloques&&Array.isArray(S.perfil.planBloques.bloques)&&OBJ_PLAN[S.perfil.planBloques.obj])?S.perfil.planBloques:null, b=bloqueHoy();
   if(!P2||ui.planEdit){
     const o=ui.planObj||((faseActual()||{}).id==='def'?'definir':'volumen'), h=ui.planHasta||(()=>{const d=new Date();d.setMonth(d.getMonth()+4);return dkey(d)})();
     const prev=crearPlan(o,h);

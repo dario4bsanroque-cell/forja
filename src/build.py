@@ -46,6 +46,11 @@ R("$('#app').innerHTML='<div class=\"empty\" style=\"margin-top:18vh\">Cargando 
 R("'<div class=\"empty\">'+(ui.rkCargando?'Cargando…':","(ui.rkCargando?esqueleto(3):'')+'<div class=\"empty\">'+(ui.rkCargando?'':")
 R('<div class=\"lpbar\" aria-label=','<div class=\"lpbar\" role=\"img\" aria-label=',0)
 R("<div style=\"margin-top:12px\">'+vEjercicios(C)+'</div></details>'","<div style=\"margin-top:12px\">'+(ui.libAbierta||ui.nejOpen?vEjercicios(C):'')+'</div></details>'")
+# v24: perfil por partes al bajar
+R("const o={perfil:null,entrenos:{},pesos:{}};","const o={perfil:null,entrenos:{},pesos:{},perfilk:{}};")
+R("const nuevo={owner:yo,perfil:migrarPerfil(o.perfil),","const nuevo={owner:yo,perfil:migrarPerfil(unirPartes(o.perfil,o.perfilk)),")
+R("if(JSON.stringify(nuevo)!==JSON.stringify(S)){ S=nuevo; ui.lastL=null; lsSave(); render(); }","if(JSON.stringify(nuevo)!==JSON.stringify(S)){ S=nuevo; snapPerfil(); ui.lastL=null; lsSave(); render(); }")
+R("[arreglosCard(),revisionAvisoCard()","[instalarCard(),arreglosCard(),revisionAvisoCard()")
 # v23: fuentes propias, fotos webp, registro de errores, sin funciones repetidas
 import re as _re
 FF='''@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
