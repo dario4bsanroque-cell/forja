@@ -3514,10 +3514,10 @@ fuerzaTodo=function(C,hasta){
   Object.keys(F.out).forEach(id=>{const x=F.out[id],fm=FAM_DE[id];if(!fm)return;x.fam=fm;const b=mejorF[fm];
     if(x.n&&b&&b.id!==id&&b.pct>x.n.pct){const n=pctDeNivel(b.pct);n.sig=n.next?Math.max(0,marcaParaPct(x.st,BANDAS[n.t+1])-x.mk.v):0;n.de=b.id;x.nPropio=x.n;x.n=n}});
   Object.keys(F.out).forEach(id=>{const x=F.out[id]; x.modo=modoFz(id); if(x.modo!=='mixto'||!x.n) return;
-    const w=pesoFz(id), nC=(x.fam?compF[x.fam]:comp[id])||0, cons=nivelDeMarca(nC,CONS_STD), fz=x.n.pct, p=w*fz+(1-w)*cons.pct, n=pctDeNivel(p);
-    n.mix={fz,cons:cons.pct,nC,fzT:x.n.t,w,fam:x.fam}; if(x.n.de) n.de=x.n.de; n.mkv=x.mk.v;
+    const w=pesoFz(id), nC=(x.fam?compF[x.fam]:comp[id])||0, CS=consStd(id), cons=nivelDeMarca(nC,CS), fz=x.n.pct, p=w*fz+(1-w)*cons.pct, n=pctDeNivel(p);
+    n.mix={fz,cons:cons.pct,nC,fzT:x.n.t,w,fam:x.fam,cs:CS.v[4],fr:CS.fr}; if(x.n.de) n.de=x.n.de; n.mkv=x.mk.v;
     if(n.next){const obj=BANDAS[n.t+1], pfz=(obj-(1-w)*cons.pct)/w; n.sig=pfz<=99?Math.max(0,marcaParaPct(x.st,pfz)-x.mk.v):0;
-      let k=0; while(k<60&&(w*fz+(1-w)*nivelDeMarca(nC+k,CONS_STD).pct)<obj) k++; n.masVeces=k<60?k:null; n.fzImposible=pfz>99; n.pfz=pfz} else n.sig=0;
+      let k=0; while(k<60&&(w*fz+(1-w)*nivelDeMarca(nC+k,CS).pct)<obj) k++; n.masVeces=k<60?k:null; n.fzImposible=pfz>99; n.pfz=pfz} else n.sig=0;
     x.nFz=x.n; x.n=n});
   const con=Object.values(F.out).filter(x=>x.n);
   F.media=con.length?con.reduce((a,x)=>a+x.n.pct,0)/con.length:0;
@@ -3542,7 +3542,7 @@ function mixHTML(n){
   return '<div class="mixfz"><div class="small muted">Aislamiento: cuenta <b>'+Math.round(n.mix.w*100)+' % fuerza</b> y <b>'+Math.round((1-n.mix.w)*100)+' % constancia</b>.</div>'+
    '<div class="mixr"><span>💪 Fuerza</span><span class="bar"><i style="width:'+n.mix.fz+'%;background:'+TIERS[n.mix.fzT][1]+'"></i></span><b class="num">'+n.mix.fz+'</b></div>'+
    '<div class="mixr"><span>🔁 Constancia</span><span class="bar"><i style="width:'+n.mix.cons+'%;background:#ff6a1f"></i></span><b class="num">'+n.mix.cons+'</b></div>'+
-   '<div class="small muted">'+(n.mix.fam?'Entre todos los de «'+n.mix.fam+'» los has completado ':'Lo has completado ')+n.mix.nC+' '+(n.mix.nC===1?'vez':'veces')+' en las últimas '+CONS_SEM+' semanas (Diamante: '+CONS_STD.v[4]+').</div></div>';
+   '<div class="small muted">'+(n.mix.fam?'Entre todos los de «'+n.mix.fam+'» los has completado ':'Lo has completado ')+n.mix.nC+' '+(n.mix.nC===1?'vez':'veces')+' en las últimas '+CONS_SEM+' semanas (Diamante: '+(n.mix.cs||CONS_STD.v[4])+(n.mix.fr?', porque tu rutina lo entrena '+n.mix.fr+' día'+(n.mix.fr>1?'s':'')+' a la semana':'')+').</div></div>';
 }
 
 
@@ -4337,6 +4337,14 @@ document.addEventListener('change',ev=>{const t=ev.target;if(t&&t.matches&&t.mat
 SL.r_hlr=[1,7,17,31,45];           // Hanging Leg Raise: <1 / 7 / 17 / 31 / 45 reps
 SL.mcrunch=[30,51,79,112,150];      // Machine Seated Crunch, hombre de 85 kg
 FZ['crunch-maq']=['k','mcrunch'];   // antes usaba el de crunch en polea
+/* constancia según los días por semana que tu rutina entrena ese músculo */
+function freqMusc(){
+  if(freqMusc._c) return freqMusc._c; const f={};
+  Object.values(SEMANA).forEach(t=>{const d=DIA[t];if(!d)return;const M=new Set();d.slots.forEach(s=>{const e=EXM[s[0]];if(e)M.add(e.p[0])});M.forEach(g=>f[g]=(f[g]||0)+1)});
+  return freqMusc._c=f;
+}
+function freqDe(id){const e=EXM[id];if(!e||!e.p.length)return 2;const f=freqMusc();const v=Math.max(...e.p.map(g=>f[g]||0));return v||2}
+function consStd(id){const fr=clamp(freqDe(id),1,2), k=fr/2;return {t:'n',v:CONS_STD.v.map(x=>Math.max(1,Math.round(x*k))),fr}}
 
 /* ===================== ARRANQUE ===================== */
 (function(){const v=vistaDeHash();if(v)ui.view=v;else if(activo())ui.view='entreno';render();init();
