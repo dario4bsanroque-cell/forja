@@ -1,6 +1,6 @@
 // Forja Gym: permite abrir la app sin cobertura (en el gimnasio). Siempre intenta la versión nueva primero.
 // La versión la pone sola el paso de compilación (resumen del contenido de index.html).
-const CACHE = 'forja-78e6bcc60b';
+const CACHE = 'forja-a3c75beffe';
 const FUENTES = ['barlow-latin-400-normal', 'barlow-latin-500-normal', 'barlow-latin-600-normal', 'barlow-latin-700-normal',
   'barlow-condensed-latin-600-normal', 'barlow-condensed-latin-700-normal', 'barlow-condensed-latin-800-normal',
   'barlow-condensed-latin-600-italic', 'barlow-condensed-latin-700-italic', 'barlow-condensed-latin-800-italic', 'barlow-condensed-latin-900-italic']

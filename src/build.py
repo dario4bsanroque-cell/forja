@@ -58,7 +58,7 @@ s=_re.sub(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2[^"]
 s=s.replace('<style>','<style>'+FF,1)
 R("'-0.jpg","'-0.webp",0); R("'-1.jpg","'-1.webp",0)
 i=s.index('<script>',s.index('<script>')+10); s=s[:i+8]+open('logerr.js').read()+s[i+8:]
-n0=s.count('catch(e){}'); s=s.replace('catch(e){}','catch(e){logErr(e)}'); print('catch',n0)
+j=i+8; n0=s[j:].count('catch(e){}'); s=s[:j]+s[j:].replace('catch(e){}','catch(e){logErr(e)}'); print('catch',n0)
 open('index.html','w').write(s); print(len(s))
 import subprocess as _sp
 _sp.run(['node','dedupe.js','index.html'],check=True)
