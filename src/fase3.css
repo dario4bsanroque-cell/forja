@@ -1,0 +1,4 @@
+#nuevaVer{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 8px);z-index:99;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border-radius:14px;background:#1c1440;border:1px solid #ff3d9a;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:520px;margin:0 auto}
+.errlog summary{cursor:pointer}
+/* las tarjetas fuera de pantalla no se calculan hasta que llegas a ellas */
+#app .stack>.card:nth-child(n+3),#app .stack>details.card,#app .fz-g,#app .carr-i{content-visibility:auto;contain-intrinsic-size:auto 160px}

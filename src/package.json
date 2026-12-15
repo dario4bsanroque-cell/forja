@@ -1,0 +1,13 @@
+{
+  "name": "forja-src",
+  "private": true,
+  "scripts": {
+    "build": "python3 build.py $(cat modulos.txt)",
+    "test": "sh pruebas/correr.sh"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.2",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.57.0"
+  }
+}

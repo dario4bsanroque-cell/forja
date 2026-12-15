@@ -1,0 +1,3 @@
+.arreglos{border-left:4px solid var(--gold,#ffd166)!important}
+.peligro summary{cursor:pointer;color:#ff8fa3}
+.btn.danger{background:#5a1430;border-color:#ff4d6d;color:#fff}

@@ -1,0 +1,14 @@
+.tag-fz{font-size:.68rem;font-weight:700;border-radius:6px;padding:0 5px;margin-left:6px;display:inline-block;width:fit-content;align-self:flex-start;border:1px solid}
+.tag-fz.prov{color:#ffd166;border-color:rgba(255,209,102,.5)}.tag-fz.est{color:#c4b5e6;border-color:rgba(196,181,230,.45)}.tag-fz.med{color:#9ffaf2;border-color:rgba(95,243,230,.45)}
+.ritmo{background:rgba(95,243,230,.08);border:1px solid rgba(95,243,230,.3);border-radius:12px;padding:8px 10px}
+.maq summary{cursor:pointer;color:var(--muted)}
+.dp{margin-top:6px;color:#e9fffd;opacity:.9}
+#raro{position:fixed;inset:0;z-index:90;background:rgba(5,3,15,.75);display:flex;align-items:center;justify-content:center;padding:20px}
+#raro[hidden]{display:none}
+#raro .raro-in{width:min(420px,100%);background:linear-gradient(180deg,#2a1650,#140c2c);border:1px solid #ffd166;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;animation:sube .25s ease-out}
+.aviso-pierna{border-color:transparent}
+.aprende .apr{display:grid;grid-template-columns:5.6rem minmax(0,1fr) 3.6rem 1.6rem;gap:8px;align-items:center;font-size:.86rem}
+.aprende .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;display:block}
+.aprende .bar i{display:block;height:100%;background:linear-gradient(90deg,#5ff3e6,#ff3d9a)}.aprende .bar i.neg{background:#7aa8ff}
+.aprende b{text-align:right}
+.ex .nota18{font-size:.8rem;color:#9ffaf2}

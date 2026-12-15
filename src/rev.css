@@ -1,0 +1,43 @@
+#rev{position:fixed;inset:0;z-index:95;background:#07051a;display:flex;flex-direction:column}
+#rev[hidden]{display:none}
+.rev-in{max-width:560px;width:100%;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px 24px;display:flex;flex-direction:column;gap:12px;overflow:auto;position:relative}
+.rev-x{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top))}
+.rev-check{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.rev-check li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px}
+.rev-cam{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
+.rev-top{display:flex;gap:10px;align-items:flex-start;padding:calc(10px + env(safe-area-inset-top)) 12px 8px;background:rgba(7,5,26,.9);z-index:2}
+.rev-n{font-family:var(--display);font-style:italic;text-transform:uppercase;font-size:1.2rem}
+.nivel{font-size:.78rem;font-weight:700;padding:4px 8px;border-radius:8px;background:rgba(255,77,109,.18);color:#ff9db0;white-space:nowrap}
+.nivel.ok{background:rgba(63,240,176,.18);color:#7dffd0}
+.rev-vis{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}
+.rev-vis video,.rev-vis .rev-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rev-vis.espejo video{transform:scaleX(-1)}
+.rev-ghost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32;pointer-events:none;mix-blend-mode:screen}
+.rev-sil{position:absolute;inset:4% 18%;pointer-events:none}.rev-sil svg{width:100%;height:100%}
+.rev-linea{position:absolute;left:0;right:0;top:50%;border-top:1px dashed rgba(255,209,102,.8);pointer-events:none}
+.rev-linea span{position:absolute;right:8px;top:-20px;font-size:.72rem;color:#ffd166;font-weight:700}
+.rev-cnt{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-style:italic;font-weight:900;font-size:min(40vw,220px);color:#fff;text-shadow:0 0 30px rgba(255,61,154,.8),4px 4px 0 #ff3d9a;pointer-events:none}
+.rev-bot{display:flex;gap:8px;align-items:center;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:rgba(7,5,26,.92);flex-wrap:wrap}
+.rev-bot .btn.big{flex:1;max-width:260px}
+.file-alt{display:block;text-align:center;padding:6px}
+.file-alt input{max-width:200px}
+.rev-par{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rev-par figure{margin:0;position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#1c1440}
+.rev-par img{width:100%;height:100%;object-fit:cover}
+.rev-par figcaption{position:absolute;left:6px;bottom:6px;font-size:.75rem;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:6px}
+.rev-par .vacia{display:grid;place-items:center;height:100%;color:var(--muted);font-size:.85rem}
+.revc .kpi small{display:block;font-weight:700}
+.bq-hoy{display:flex;flex-direction:column;gap:4px;border-left:4px solid var(--bq)!important}
+.bq-l{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bq-l b{font-family:var(--display);font-style:italic;text-transform:uppercase;font-size:1.3rem;color:var(--bq)}
+.bq-act{border-left:4px solid var(--bq);background:rgba(255,255,255,.04);border-radius:10px;padding:8px 10px}
+.bq-act b{color:var(--bq);font-family:var(--display);font-style:italic;text-transform:uppercase}
+.bq-tl{position:relative;height:26px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.06)}
+.bq-tl i{position:absolute;top:0;bottom:0;border-right:2px solid #0b0820;opacity:.85}
+.bq-yo{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 8px #fff}
+.bq-ley{display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
+.bq-ley i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+.rev-k{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px}
+.rev-k .kpi{padding:8px 6px;min-width:0}.rev-k .kpi b{font-size:1.15rem}
+.file-alt .btn{position:relative;cursor:pointer}.file-alt .lnk{text-decoration:underline;cursor:pointer}
