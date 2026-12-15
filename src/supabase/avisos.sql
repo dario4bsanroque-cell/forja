@@ -51,3 +51,7 @@ do $$ begin
   if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and tablename = 'forja_gimnasio') then
     alter publication supabase_realtime add table public.forja_gimnasio; end if;
 end $$;
+
+-- El perfil también se guarda por apartados (col = 'perfilk')
+alter table public.forja drop constraint if exists forja_col_check;
+alter table public.forja add constraint forja_col_check check (col = any (array['perfil','perfilk','entrenos','pesos']));
