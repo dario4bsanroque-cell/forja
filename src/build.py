@@ -51,6 +51,11 @@ R("const o={perfil:null,entrenos:{},pesos:{}};","const o={perfil:null,entrenos:{
 R("const nuevo={owner:yo,perfil:migrarPerfil(o.perfil),","const nuevo={owner:yo,perfil:migrarPerfil(unirPartes(o.perfil,o.perfilk)),")
 R("if(JSON.stringify(nuevo)!==JSON.stringify(S)){ S=nuevo; ui.lastL=null; lsSave(); render(); }","if(JSON.stringify(nuevo)!==JSON.stringify(S)){ S=nuevo; snapPerfil(); ui.lastL=null; lsSave(); render(); }")
 R("[arreglosCard(),revisionAvisoCard()","[instalarCard(),arreglosCard(),revisionAvisoCard()")
+# v25
+R("[instalarCard(),arreglosCard(),revisionAvisoCard()","[instalarCard(),arreglosCard(),sensacionCard(),revisionAvisoCard(),variarCard()")
+R(",nombre:(S.perfil.nombre||'Sin nombre').slice(0,30),data,",",nombre:(S.perfil.nombre||'Sin nombre').slice(0,30),data:privatizar(data),")
+R("'<div class=\"reac\" role=\"group\" aria-label=\"Reacciones\">'","copiarBtn(p,me)+'<div class=\"reac\" role=\"group\" aria-label=\"Reacciones\">'")
+R("⏱ Corto</button>","⏱ Tiempo</button>")
 # v23: fuentes propias, fotos webp, registro de errores, sin funciones repetidas
 import re as _re
 FF='''@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}

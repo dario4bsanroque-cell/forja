@@ -8,7 +8,7 @@ function allSets(){
 function bwEn(t){let v=null;for(const p of pesosOrden()){if(parseD(p.fecha).getTime()<=t)v=+p.kg;else break}return v||null}
 function factorMaq(id){const f=((S.perfil.factorMaq)||{})[id];return f>0?f:1}
 function repsEf(s){return (+s.reps||0)+(s.rir!=null?Math.min(+s.rir,4):0)}                       // 2) cuenta las reps que te sobraban
-function e1rmFz(peso,s){const r=repsEf(s);return peso*(1+Math.min(r,12)/30)*(r>12?1-Math.min(.08,(r-12)*.01):1)} // 1) solo hasta 12 reps
+function e1rmFz(peso,s){const r=repsEf(s),cap=(s&&s.ej&&EXM[s.ej]&&EXM[s.ej].c)?10:12;return peso*(1+Math.min(r,cap)/30)*(r>cap?1-Math.min(.08,(r-cap)*.01):1)} // 1) hasta 10 reps en básicos y 12 en aislamiento
 function decaimiento(t,ref){const w=(ref-t)/(7*864e5);return w<=12?1:Math.max(.85,1-(w-12)*.01)}       // 4) marcas viejas pierden peso
 const _marca18=marcaDe;
 marcaDe=function(id,sets,bw){
@@ -40,7 +40,7 @@ fuerzaTodo=function(C,hasta){
   const grupos={}; Object.keys(MUSC).forEach(g=>{const L=Object.keys(F.out).filter(id=>ok(id)&&EXM[id].p.includes(g)).map(id=>F.out[id].n.pct).sort((a,b)=>b-a).slice(0,3);if(L.length)grupos[g]=L.reduce((a,b)=>a+b,0)/L.length});
   const subs={}; Object.keys(SUB).forEach(k=>{const L=Object.keys(F.out).filter(id=>ok(id)&&(subPesos(EXM[id])[k]||0)>=.8).map(id=>F.out[id].n.pct).sort((a,b)=>b-a).slice(0,3);if(L.length)subs[k]=L.reduce((a,b)=>a+b,0)/L.length});
   const gm=MUSC_GRANDES.filter(g=>grupos[g]!=null), con=Object.keys(F.out).filter(ok);
-  F.media=gm.length?gm.reduce((a,g)=>a+grupos[g],0)/gm.length:0;
+  const pw=g=>g==='abdominales'?.5:1; F.media=gm.length?gm.reduce((a,g)=>a+grupos[g]*pw(g),0)/gm.reduce((a,g)=>a+pw(g),0):0; // abdominales cuentan la mitad
   const cnt=[0,0,0,0,0,0]; con.forEach(id=>cnt[F.out[id].n.t]++);
   F.grupos=grupos; F.subs=subs; F.cnt=cnt; F.n=con.length; F.musculos=gm.length;
   return F;
@@ -128,7 +128,7 @@ function rangoDe(ej){
   if(e.c){const pr=prefRango();return pr?pr.r:[6,10]}
   return [10,15];
 }
-(function(){ for(const e of EX){ if(e.cardio) continue; if(e.c) e.d=Math.max(e.d||0,150); else if(e.d) e.d=clamp(e.d,60,90) } })();
+(function(){ for(const e of EX){ if(e.cardio) continue; if(e.c) e.d=Math.max(e.d||0,150); else if(e.d) e.d=clamp(e.d,75,90) } })();
 const _nuevo18=nuevoEntreno;
 nuevoEntreno=function(tid,nivel){
   const habia=activo(); _nuevo18(tid,nivel); const A=activo(); if(habia||!A) return;
