@@ -2945,7 +2945,7 @@ function vFuerza(C){
   const gr=Object.keys(F.grupos).sort((a,b)=>F.grupos[b]-F.grupos[a]);
   const musc=gr.length?'<div class="card stack"><div><div class="eyebrow">Por músculo</div><h2>Dónde eres más fuerte</h2></div><div class="mlist">'+gr.map(m=>{const p=F.grupos[m],dd=divDe(p),p7=F7.grupos[m],dv=p7!=null?Math.round(p-p7):null;
      const cand=rk.map(r=>[r,(r.me?Math.round(p):r.gg[m])]).filter(z=>z[1]!=null), rey=cand.length>1?cand.sort((a,b)=>b[1]-a[1])[0]:null;
-     return '<button class="mrow fzm" data-act="fzG" data-v="'+m+'"><span>'+MUSC[m].n+(rey&&rey[0].me?' 👑':'')+'</span><span class="bar"><i style="width:'+p+'%;background:'+TIERS[dd.t][1]+'"></i></span><b class="small" style="text-align:right;color:'+TIERS[dd.t][1]+'">'+dd.nom+' '+delta(dv)+'</b></button>'}).join('')+'</div><div class="small muted">Media de tus 3 mejores ejercicios de cada músculo. ▲ lo que has subido en 7 días · 👑 eres el más fuerte del grupo en ese músculo.</div></div>':'';
+     return '<button class="mrow fzm" data-act="fzG" data-v="'+m+'"><span>'+MUSC[m].n+(rey&&rey[0].me?' 👑':'')+fzMTag(m,F)+'</span><span class="bar"><i style="width:'+p+'%;background:'+TIERS[dd.t][1]+'"></i></span><b class="small" style="text-align:right;color:'+TIERS[dd.t][1]+'">'+dd.nom+' '+delta(dv)+'</b></button>'}).join('')+'</div><div class="small muted">Media de tus 3 mejores ejercicios de cada músculo. ▲ lo que has subido en 7 días · 👑 eres el más fuerte del grupo en ese músculo.</div></div>':'';
   // lista
   let ids=Object.keys(F.out).filter(id=>(!q||EXM[id].n.toLowerCase().includes(q))&&(!g||EXM[id].p.includes(g)||EXM[id].s.includes(g)));
   if(f==='con')ids=ids.filter(id=>F.out[id].n); else if(f==='sin')ids=ids.filter(id=>!F.out[id].n);
@@ -3901,7 +3901,14 @@ const _ft18=fuerzaTodo;
 fuerzaTodo=function(C,hasta){
   const F=_ft18(C,hasta); if(F._v18) return F; F._v18=true;
   const dias={}; C.sets.forEach(s=>{if(hasta&&s.t>=hasta)return;(dias[s.ej]=dias[s.ej]||new Set()).add(dkey(new Date(s.t)))});
-  Object.keys(F.out).forEach(id=>{const x=F.out[id];x.dias=dias[id]?dias[id].size:0;x.fiab=x.dias>=4?'alta':x.dias>=2?'media':'baja';x.est=!!(x.st&&x.st.est);x.provisional=!!(x.n&&x.dias<2)});
+  // fiabilidad por MÚSCULO: días distintos en que entrenaste ese músculo (con cualquier ejercicio)
+  const dM={}; Object.keys(dias).forEach(id=>{const e=EXM[id];if(!e)return;e.p.forEach(g=>{const S2=dM[g]=dM[g]||new Set();dias[id].forEach(d=>S2.add(d))})});
+  const diasM={}; Object.keys(dM).forEach(g=>diasM[g]=dM[g].size);
+  const nivF=n=>n>=4?'alta':n>=2?'media':'baja';
+  F.diasM=diasM; F.fiabM={}; Object.keys(diasM).forEach(g=>F.fiabM[g]=nivF(diasM[g]));
+  Object.keys(F.out).forEach(id=>{const x=F.out[id],e=EXM[id]||{p:[]};x.dias=dias[id]?dias[id].size:0;
+    x.musc=e.p[0]; x.diasM=e.p.length?Math.max(...e.p.map(g=>diasM[g]||0)):x.dias;
+    x.fiab=nivF(x.diasM);x.est=!!(x.st&&x.st.est);x.provisional=!!(x.n&&x.diasM<2)});
   const ok=id=>F.out[id].n&&!F.out[id].provisional;
   const grupos={}; Object.keys(MUSC).forEach(g=>{const L=Object.keys(F.out).filter(id=>ok(id)&&EXM[id].p.includes(g)).map(id=>F.out[id].n.pct).sort((a,b)=>b-a).slice(0,3);if(L.length)grupos[g]=L.reduce((a,b)=>a+b,0)/L.length});
   const subs={}; Object.keys(SUB).forEach(k=>{const L=Object.keys(F.out).filter(id=>ok(id)&&(subPesos(EXM[id])[k]||0)>=.8).map(id=>F.out[id].n.pct).sort((a,b)=>b-a).slice(0,3);if(L.length)subs[k]=L.reduce((a,b)=>a+b,0)/L.length});
@@ -3913,9 +3920,9 @@ fuerzaTodo=function(C,hasta){
 };
 function fzTags(x){
   if(!x||!x.n) return '';
-  return (x.provisional?'<span class="tag-fz prov" title="Solo 1 día apuntado: no cuenta todavía para tu rango general">provisional</span>':'')+
+  return (x.provisional?'<span class="tag-fz prov" title="Solo has entrenado este músculo 1 día: no cuenta todavía para tu rango general">provisional</span>':'')+
     (x.est?'<span class="tag-fz est" title="Este ejercicio no tiene estándar oficial; está estimado">estimado</span>':'')+
-    (!x.provisional&&x.fiab==='media'?'<span class="tag-fz med" title="Con 2–3 días apuntados el rango es orientativo">fiabilidad media</span>':'');
+    (!x.provisional&&x.fiab==='media'?'<span class="tag-fz med" title="Has entrenado este músculo 2–3 días: el rango es orientativo">fiabilidad media</span>':'');
 }
 /* 9) ritmo de mejora */
 function ritmoFz(id,C){
@@ -4090,6 +4097,8 @@ act=function(el){const a=el.dataset.act;
   if(a==='descNo'){try{localStorage.setItem('forja.desc.no',weekKey(Date.now()))}catch(e){}render();return}
   if(a==='corto'){versionCorta();return}
   return _act18(el)};
+
+function fzMTag(m,F){const f=F&&F.fiabM&&F.fiabM[m];if(!f||f==='alta')return '';return ' <span class="tag-fz '+(f==='baja'?'prov':'med')+'" title="Días que has entrenado este músculo: '+F.diasM[m]+'">'+(f==='baja'?'provisional':'fiab. media')+'</span>'}
 
 /* ===================== v19: REVISIÓN MENSUAL GUIADA ===================== */
 const POSES_REV=[['frente','Frente relajado','De frente, brazos sueltos. No metas ni saques tripa.','f'],['biceps-frente','Doble bíceps de frente','Brazos arriba, aprieta bíceps.','fa'],['pecho','Pecho y brazos','Brazos cruzados delante, aprieta pecho.','f'],['perfil-izq','Perfil izquierdo','Gírate: hombro izquierdo hacia el móvil.','s'],['perfil-der','Perfil derecho','Gírate al otro lado.','s'],['espalda','Espalda relajada','De espaldas, brazos sueltos.','f'],['biceps-espalda','Doble bíceps de espalda','De espaldas, brazos arriba.','fa']];
