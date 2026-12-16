@@ -2,3 +2,6 @@
 .errlog summary{cursor:pointer}
 /* las tarjetas fuera de pantalla no se calculan hasta que llegas a ellas */
 #app .stack>.card:nth-child(n+3),#app .stack>details.card,#app .fz-g,#app .carr-i{content-visibility:auto;contain-intrinsic-size:auto 160px}
+.lesion{border-left:4px solid #5ff3e6!important}
+.tag-fz.les{background:rgba(95,243,230,.15);color:#9ffaf1}
+.les-una{color:#ffd166;margin-bottom:4px}

@@ -36,6 +36,7 @@ fuerzaTodo=function(C,hasta){
   Object.keys(F.out).forEach(id=>{const x=F.out[id],e=EXM[id]||{p:[]};x.dias=dias[id]?dias[id].size:0;
     x.musc=e.p[0]; x.diasM=e.p.length?Math.max(...e.p.map(g=>diasM[g]||0)):x.dias;
     x.fiab=nivF(x.diasM);x.est=!!(x.st&&x.st.est);x.provisional=!!(x.n&&x.diasM<2)});
+  if(typeof congelarLesion==='function') congelarLesion(F,C,hasta); // modo lesión: lo que no puedes entrenar no baja
   const ok=id=>F.out[id].n&&!F.out[id].provisional;
   const grupos={}; Object.keys(MUSC).forEach(g=>{const L=Object.keys(F.out).filter(id=>ok(id)&&EXM[id].p.includes(g)).map(id=>F.out[id].n.pct).sort((a,b)=>b-a).slice(0,3);if(L.length)grupos[g]=L.reduce((a,b)=>a+b,0)/L.length});
   const subs={}; Object.keys(SUB).forEach(k=>{const L=Object.keys(F.out).filter(id=>ok(id)&&(subPesos(EXM[id])[k]||0)>=.8).map(id=>F.out[id].n.pct).sort((a,b)=>b-a).slice(0,3);if(L.length)subs[k]=L.reduce((a,b)=>a+b,0)/L.length});

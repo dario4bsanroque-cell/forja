@@ -52,7 +52,7 @@ R("const nuevo={owner:yo,perfil:migrarPerfil(o.perfil),","const nuevo={owner:yo,
 R("if(JSON.stringify(nuevo)!==JSON.stringify(S)){ S=nuevo; ui.lastL=null; lsSave(); render(); }","if(JSON.stringify(nuevo)!==JSON.stringify(S)){ S=nuevo; snapPerfil(); ui.lastL=null; lsSave(); render(); }")
 R("[arreglosCard(),revisionAvisoCard()","[instalarCard(),arreglosCard(),revisionAvisoCard()")
 # v25
-R("[instalarCard(),arreglosCard(),revisionAvisoCard()","[instalarCard(),arreglosCard(),sensacionCard(),revisionAvisoCard(),variarCard()")
+R("[instalarCard(),arreglosCard(),revisionAvisoCard()","[instalarCard(),lesionHoyCard(),arreglosCard(),sensacionCard(),revisionAvisoCard(),variarCard()")
 R(",nombre:(S.perfil.nombre||'Sin nombre').slice(0,30),data,",",nombre:(S.perfil.nombre||'Sin nombre').slice(0,30),data:privatizar(data),")
 R("'<div class=\"reac\" role=\"group\" aria-label=\"Reacciones\">'","copiarBtn(p,me)+'<div class=\"reac\" role=\"group\" aria-label=\"Reacciones\">'")
 R("⏱ Corto</button>","⏱ Tiempo</button>")
