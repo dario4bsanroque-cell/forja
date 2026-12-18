@@ -19,3 +19,19 @@ act=function(el){const a=el.dataset.act;
     savePerfil();ui.maqAbierta=id;toast('Máquina ajustada: ×'+String(factorPorTope(t)).replace('.',','));return render()}
   if(a==='fzMaq'){const id=el.dataset.id;if(S.perfil.topePila&&S.perfil.topePila[id]){const T=Object.assign({},S.perfil.topePila);delete T[id];S.perfil.topePila=T}ui.maqAbierta=id}
   return _act28(el)};
+
+/* El objetivo para subir respeta el factor y el tope de TU pila */
+const _obj28=objetivoSubir;
+objetivoSubir=function(id,st,n){
+  const e=EXM[id]; if(!n||!n.next||st.t!=='k'||!e||barraDe(e)) return _obj28(id,st,n);
+  const f=factorMaq(id),tope=((S.perfil.topePila||{})[id])||0; if(f===1&&!tope) return _obj28(id,st,n);
+  if(n.mix&&n.fzImposible) return _obj28(id,st,n);
+  const objKg=(n.mix?n.mkv+n.sig:st.v[n.t])/f, r=clamp(e.rmin||8,3,12), inc=e.inc||2.5, cap=e.c?10:12;
+  let w=Math.ceil(objKg/(1+r/30)/inc)*inc, txt;
+  if(tope&&w>tope){const rr=Math.ceil((objKg/tope-1)*30);
+    txt=rr<=cap?'haz <b>'+fmtKg(tope)+' kg × '+Math.max(r,rr)+'</b> (toda la pila)':null}
+  else txt='haz <b>'+fmtKg(w)+' kg × '+r+'</b>';
+  if(!txt&&!(n.mix&&n.masVeces!=null)) return 'Con tu pila de '+fmtKg(tope)+' kg no se llega a '+n.next+' en esta máquina (lo máximo que cuenta es '+fmtKg(tope)+' kg × '+cap+'). Sube ese músculo con otros ejercicios';
+  const partes=[]; if(txt)partes.push(txt); if(n.mix&&n.masVeces!=null)partes.push('complétalo <b>'+n.masVeces+' '+(n.masVeces===1?'vez':'veces')+' más</b>');
+  return (partes.join(' o ')+' para subir a '+n.next).replace(/^./,c=>c.toUpperCase());
+};

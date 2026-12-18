@@ -54,3 +54,4 @@ input,select{min-height:44px}
 :root[data-modo="sol"] .eyebrow{color:#0b6f67!important}
 :root[data-modo="sol"] h1{filter:none}
 .lvl-plate{color:#0b0820!important;text-shadow:none!important}
+nav.tabs .in,nav.tabs.con-apps .in{grid-template-columns:repeat(5,1fr)!important}
