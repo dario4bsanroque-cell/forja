@@ -891,6 +891,8 @@ input,select{min-height:44px}
 :root[data-modo="sol"] h1{filter:none}
 .lvl-plate{color:#0b0820!important;text-shadow:none!important}
 nav.tabs .in,nav.tabs.con-apps .in{grid-template-columns:repeat(5,1fr)!important}
+/* mientras escribes (teclado abierto) la barra se esconde para no flotar encima */
+html.tecl nav.tabs{display:none!important}
 #nuevaVer{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 8px);z-index:99;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border-radius:14px;background:#1c1440;border:1px solid #ff3d9a;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:520px;margin:0 auto}
 .errlog summary{cursor:pointer}
 /* las tarjetas fuera de pantalla no se calculan hasta que llegas a ellas */
@@ -4848,6 +4850,20 @@ objetivoSubir=function(id,st,n){
   const partes=[]; if(txt)partes.push(txt); if(n.mix&&n.masVeces!=null)partes.push('complétalo <b>'+n.masVeces+' '+(n.masVeces===1?'vez':'veces')+' más</b>');
   return (partes.join(' o ')+' para subir a '+n.next).replace(/^./,c=>c.toUpperCase());
 };
+
+/* ===================== iPhone: la barra de abajo se quedaba a media pantalla al cerrar el teclado ===================== */
+// En las PWA de iOS, al cerrar el teclado el visor a veces no vuelve a su sitio y lo «fixed» se queda donde estaba el teclado.
+(function(){
+  const nav=()=>document.querySelector('nav.tabs');
+  const arreglar=()=>{const n=nav();if(!n)return;window.scrollTo(window.scrollX,window.scrollY);n.style.display='none';void n.offsetHeight;n.style.display=''};
+  const esCampo=t=>t&&t.matches&&t.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select');
+  document.addEventListener('focusin',e=>{if(esCampo(e.target))document.documentElement.classList.add('tecl')});
+  document.addEventListener('focusout',e=>{if(!esCampo(e.target))return;setTimeout(()=>{if(!esCampo(document.activeElement))document.documentElement.classList.remove('tecl');arreglar()},120);setTimeout(arreglar,450)});
+  if(window.visualViewport) visualViewport.addEventListener('resize',()=>{setTimeout(arreglar,150)});
+  window.addEventListener('orientationchange',()=>setTimeout(arreglar,350));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(arreglar,200)});
+  window.addEventListener('pageshow',()=>setTimeout(arreglar,200));
+})();
 
 /* ===================== ARRANQUE ===================== */
 (function(){const v=vistaDeHash();if(v)ui.view=v;else if(activo())ui.view='entreno';render();init();
